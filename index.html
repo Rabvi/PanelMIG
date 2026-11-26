@@ -226,7 +226,6 @@
         .toast.warning { border-left-color: var(--warning); box-shadow: 0 15px 40px rgba(245, 158, 11, 0.3); }
         @keyframes slideUp { from { opacity: 0; transform: translateY(35px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* PROFESSIONAL GREEN ANIMATED VERIFY PAYMENT POPUP STYLES */
         .payment-status-wrapper {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
@@ -674,7 +673,6 @@
     <button class="btn btn-outline" onclick="closeModal('modal-panel-maintenance')" style="border-color: var(--warning); color: var(--warning);">CLOSE</button>
 </div>
 </div>
-
 <!-- AUTHENTICATION SCREEN -->
 <div id="auth-screen">
 <div class="auth-card glass" id="login-box">
@@ -1055,13 +1053,11 @@
 <div class="glass payment-settings-card">
 <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;"><i class="fas fa-shield-alt"></i> Choose your preferred deposit mode</p>
 
-<!-- TOP MODE TABS -->
 <div style="display: flex; gap: 10px; margin-bottom: 24px;">
     <button class="btn btn-primary" id="tab-manual-pay" onclick="switchAddMoneyTab('manual')" style="flex:1; height:44px; font-size:11px;">MANUAL UPI / QR</button>
     <button class="btn btn-outline" id="tab-gateway-pay" onclick="switchAddMoneyTab('gateway')" style="flex:1; height:44px; font-size:11px; border-color:#8b5cf6; color:#a78bfa;">PAYMENT GATEWAY</button>
 </div>
 
-<!-- 1. MANUAL DEPOSIT SECTION -->
 <div id="section-manual-deposit">
     <p style="color: var(--text-muted); font-size: 13px;"><i class="fas fa-camera"></i> Scan QR code or Copy UPI ID to make payment</p>
     <div class="qr-image-container" id="display-qr-container">
@@ -1083,7 +1079,6 @@
     <button class="btn btn-purchase" id="btn-submit-payment" style="width: 100%; height: 52px;"><i class="fas fa-paper-plane"></i> Submit Request</button>
 </div>
 
-<!-- 2. PAYMENT GATEWAY SECTION (ZAP UPI SDK) -->
 <div id="section-gateway-deposit" class="hidden">
     
     <div class="gw-method-grid">
@@ -1093,7 +1088,6 @@
         <button type="button" class="gw-method-btn support-btn" onclick="openPaymentSupport()">PAYMENT ISSUE SUPPORT</button>
     </div>
 
-    <!-- INSTANT UPI DEPOSIT FORM (ZAP UPI SDK) -->
     <div id="gw-sub-upi-box" style="background: rgba(3,4,7,0.65); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 18px; padding: 24px 18px;">
         <h3 style="color: white; font-size: 18px; font-weight: 800; margin-bottom: 14px;"><i class="fas fa-bolt" style="color: var(--neon-cyan);"></i> Instant UPI Deposit (Zap UPI)</h3>
         
@@ -1366,7 +1360,6 @@
 </div>
 </div>
 </div>
-
 <!-- FIREBASE & APPLICATION LOGIC -->
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -1406,6 +1399,18 @@
         let proTimerInterval = null;
 
         const ZAP_API_KEY = "zap27cbbf853d59867336c27140625a4b06";
+
+        window.lastPushedNoticeMsg = localStorage.getItem("lastPushedNoticeMsg") || "";
+        window.triggerPhoneNotificationBar = (titleText, messageText) => {
+            const cleanMsg = String(messageText || "").trim();
+            if (!cleanMsg || cleanMsg === window.lastPushedNoticeMsg) return;
+            window.lastPushedNoticeMsg = cleanMsg;
+            localStorage.setItem("lastPushedNoticeMsg", cleanMsg);
+
+            if (window.AndroidNotice && typeof window.AndroidNotice.showNativeNotification === "function") {
+                window.AndroidNotice.showNativeNotification(titleText || "FF.PANEL MIG", cleanMsg);
+            }
+        };
 
         const loader = document.getElementById('loader');
         const secValidationScreen = document.getElementById('security-validation-screen');
@@ -1529,7 +1534,6 @@
             }
         };
 
-        // Check return URL for gateway status verification animation
         window.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('status') === 'success' || urlParams.get('order_id') || urlParams.get('verify') === 'completed') {
@@ -1544,14 +1548,10 @@
             }
         });
 
-        // ────────────────────────────────────────────────────────────
-        // ZAP UPI SDK INTEGRATION FOR SINGLE HTML
-        // ────────────────────────────────────────────────────────────
         ZapUPI.setPaymentCallbacks({
             onSuccess: async function(orderId) {
                 hideLoader();
                 
-                // Show professional animated green verify payment banner
                 const statusPopup = document.getElementById('paymentStatusContainer');
                 if(statusPopup) statusPopup.classList.remove('hidden');
 
@@ -1568,7 +1568,6 @@
                         timestamp: new Date().toISOString()
                     });
 
-                    // Credit balance instantly
                     const userRef = ref(db, `users/${currentUser.uid}`);
                     const userSnap = await get(userRef);
                     if(userSnap.exists()) {
@@ -1855,6 +1854,7 @@
                     if (marqueeText) marqueeText.innerText = noticeVal;
                     if (marqueeBar) marqueeBar.classList.remove('hidden');
                     if (adminNoticeText) adminNoticeText.innerText = noticeVal;
+                    window.triggerPhoneNotificationBar("FF.PANEL MIG", noticeVal);
                 } else {
                     if (marqueeBar) marqueeBar.classList.add('hidden');
                     if (adminNoticeText) adminNoticeText.innerText = "Enjoy our fully automated instant delivery store. Use Daily Check-in bonus to earn free wallet cash every day!";
@@ -1876,6 +1876,7 @@
                     if(d.noticeText && marqueeText && marqueeBar) {
                         marqueeText.innerText = d.noticeText;
                         marqueeBar.classList.remove('hidden');
+                        window.triggerPhoneNotificationBar("FF.PANEL MIG", d.noticeText);
                     }
                     if(d.reviewsData) {
                         renderDynamicClientReviews(d.reviewsData);
