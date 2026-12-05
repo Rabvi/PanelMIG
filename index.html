@@ -44,6 +44,15 @@
         }
 
         .hidden { display: none !important; }
+
+        /* Pro Reseller sees Convert USD card; Ultimate Pro Reseller sees USD/INR switcher */
+        .pro-only-usd { display: none !important; }
+        body.tier-pro-reseller .pro-only-usd { display: flex !important; }
+
+        .ultimate-only-usd { display: none !important; }
+        body.tier-ultimate-pro .ultimate-only-usd { display: flex !important; }
+        body.tier-ultimate-pro .ultimate-only-usd-inline { display: inline-flex !important; }
+        .ultimate-only-usd-inline { display: none !important; }
         
         .glass {
             background: var(--card-bg);
@@ -97,6 +106,26 @@
         .btn-gateway:hover:not(:disabled) {
             background: linear-gradient(135deg, #8b5cf6, #6366f1);
             box-shadow: 0 6px 30px rgba(139, 92, 246, 0.7); transform: translateY(-2px);
+        }
+
+        .btn-usd-convert {
+            background: linear-gradient(135deg, #ec4899, #d946ef);
+            color: #ffffff; border: none; padding: 10px 16px; border-radius: 12px;
+            font-weight: 800; font-size: 12px; cursor: pointer; letter-spacing: 0.6px;
+            box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45); transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-usd-convert:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(236, 72, 153, 0.7); }
+        .btn-usd-convert.active-usd {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.5);
+        }
+
+        .v4-rate-banner {
+            background: linear-gradient(90deg, rgba(88, 28, 135, 0.45), rgba(30, 27, 75, 0.65));
+            border: 1px solid rgba(168, 85, 247, 0.5); border-radius: 16px;
+            padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+            justify-content: space-between; align-items: center; gap: 10px;
         }
 
         .gw-method-grid {
@@ -329,7 +358,7 @@
             background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon-cyan);
             color: var(--neon-cyan); padding: 7px 12px; border-radius: 30px;
             font-weight: 700; font-size: 12px; display: flex; align-items: center; gap: 6px;
-            box-shadow: 0 0 10px var(--neon-cyan-dim); white-space: nowrap; flex-shrink: 0;
+            box-shadow: 0 0 10px var(--neon-cyan-dim); white-space: nowrap; flex-shrink: 0; cursor: pointer;
         }
         .menu-btn { 
             background: rgba(157, 0, 255, 0.15); border: 1px solid var(--neon-purple); color: white; 
@@ -673,6 +702,7 @@
     <button class="btn btn-outline" onclick="closeModal('modal-panel-maintenance')" style="border-color: var(--warning); color: var(--warning);">CLOSE</button>
 </div>
 </div>
+
 <!-- AUTHENTICATION SCREEN -->
 <div id="auth-screen">
 <div class="auth-card glass" id="login-box">
@@ -735,7 +765,7 @@
 <div class="nav-right">
 <a href="#" class="btn-how-to" onclick="navigate('add-money'); return false;"><i class="fab fa-youtube"></i> How To Deposit?</a>
 <div class="btn-palette-icon" onclick="openModal('modal-theme')" title="Theme"><i class="fas fa-palette"></i></div>
-<div class="balance-badge"><i class="fas fa-wallet"></i> ₹<span id="nav-balance">0.00</span></div>
+<div class="balance-badge" onclick="handleNavbarWalletClick()" title="Balance"><i class="fas fa-wallet"></i> <span id="nav-balance">₹0.00</span></div>
 <button class="menu-btn" id="menu-toggle"><i class="fas fa-bars"></i></button>
 </div>
 <div class="dropdown glass" id="dropdown-menu">
@@ -774,7 +804,7 @@
     </div>
 </div>
 
-<div class="glass" style="background: rgba(245, 158, 11, 0.1); border: 1px dashed var(--warning); border-radius: 16px; padding: 20px; margin-bottom: 28px; display: flex; align-items: center; gap: 16px;">
+<div class="glass" style="background: rgba(245, 158, 11, 0.1); border: 1px dashed var(--warning); border-radius: 16px; padding: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px;">
     <i class="fas fa-shield-alt" style="font-size: 28px; color: var(--warning);"></i>
     <div>
         <h4 style="color: var(--warning); font-size: 14px; margin-bottom: 4px; font-weight:700;">Account Safety Notice</h4>
@@ -782,11 +812,38 @@
     </div>
 </div>
 
-<div class="glass" style="padding: 18px 22px; border-radius: 16px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--neon-cyan-dim);">
+<!-- PRO RESELLER ONLY: CONVERT TO USD — UNLOCK ULTIMATE PRO RESELLER -->
+<div class="v4-rate-banner pro-only-usd" id="pro-convert-usd-banner" style="flex-direction: column; align-items: stretch;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:#e9d5ff;">
+            <i class="fas fa-crown" style="color:#ec4899;"></i> Convert to USD — Unlock Ultimate Pro Reseller
+        </div>
+        <button type="button" class="btn-usd-convert" id="btn-usd-toggle-card" onclick="openConvertUsdModal()">
+            <i class="fas fa-dollar-sign"></i> <span id="usd-toggle-label">Convert to USD — Unlock Ultimate Pro Reseller</span>
+        </button>
+    </div>
+    <p id="pro-min-balance-note" style="font-size:12px; color:#f9a8d4; font-weight:600; margin-top:4px;">
+        At least ₹50 balance required • Your money will never deducted
+    </p>
+</div>
+
+<!-- ULTIMATE PRO RESELLER ONLY: SWITCH INR MODE / SWITCH USD MODE -->
+<div class="v4-rate-banner ultimate-only-usd" id="ultimate-usd-mode-banner">
+    <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:#a7f3d0;">
+        <i class="fas fa-coins" style="color:#10b981;"></i> ULTIMATE PRO RESELLER CURRENCY MODE • Your money will never deducted
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-usd-convert active-usd" id="btn-ultimate-currency-switch" onclick="toggleUltimateCurrencyMode()">
+            <i class="fas fa-exchange-alt"></i> <span id="ultimate-currency-label">Switch INR Mode</span>
+        </button>
+    </div>
+</div>
+
+<div class="glass" style="padding: 18px 22px; border-radius: 16px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--neon-cyan-dim); flex-wrap: wrap; gap: 10px;">
     <span style="font-weight: 700; color: white; font-size: 13px; letter-spacing: 1.2px;">MY TIER & BALANCE:</span>
     <div style="text-align: right;">
         <span id="user-tier-badge" style="background: rgba(0, 240, 255, 0.22); color: var(--neon-cyan); padding: 5px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; margin-right: 8px;">NORMAL</span>
-        <span style="font-weight: 800; color: var(--neon-cyan); font-size: 20px; text-shadow: 0 0 14px var(--neon-cyan-dim);">₹<span id="reseller-display-bal">0.00</span></span>
+        <span id="reseller-display-bal" style="font-weight: 800; color: var(--neon-cyan); font-size: 20px; text-shadow: 0 0 14px var(--neon-cyan-dim);">₹0.00</span>
     </div>
 </div>
 
@@ -870,7 +927,7 @@
         <i class="fas fa-gift" style="font-size: 60px; color: var(--success); margin-bottom: 18px; filter: drop-shadow(0 0 20px rgba(16,185,129,0.5)); animation: bounceBar 1s infinite alternate;"></i>
         <h3 style="color:white; margin-bottom:8px; font-size:24px; font-weight: 800;">Claim Your Daily Reward!</h3>
         <p style="color:var(--text-muted); font-size:13px; margin-bottom:28px;">
-            Check in every 24 hours to randomly claim between <strong style="color:var(--success);">₹0.40 to ₹1.00</strong> directly to your wallet!
+            Check in every 24 hours to randomly claim between <strong style="color:var(--success);" id="checkin-range-text">₹0.40 to ₹1.00</strong> directly to your wallet!
         </p>
 
         <div style="background: rgba(3,4,7,0.7); border: 1px dashed rgba(255,255,255,0.18); border-radius: 16px; padding: 22px; margin-bottom: 28px;">
@@ -889,7 +946,7 @@
     <div class="glass" style="padding: 40px 28px; max-width: 580px; margin: 0 auto; text-align: center; border: 1px solid var(--warning);">
         <h3 style="color:white; margin-bottom:6px; font-size:24px; font-weight: 800;">Spin & Win Cash!</h3>
         <p style="color:var(--text-muted); font-size:13px; margin-bottom:22px;">
-            Spin the professional wheel once every 24 hours to win free wallet balance up to <strong style="color:var(--warning);">₹5.00</strong>!
+            Spin the professional wheel once every 24 hours to win free wallet balance up to <strong style="color:var(--warning);" id="spin-max-text">₹5.00</strong>!
         </p>
 
         <div class="wheel-container">
@@ -1009,31 +1066,62 @@
     <div class="glass" style="padding: 28px; max-width: 680px; margin: 0 auto 32px auto; text-align: center; border: 1px solid var(--neon-purple);">
         <i class="fas fa-crown" style="font-size: 44px; color: var(--neon-purple); margin-bottom: 14px; filter: drop-shadow(0 0 14px rgba(157,0,255,0.6));"></i>
         <h3 style="color:white; margin-bottom:8px; font-size:22px; font-weight: 800;">Upgrade Your Account Tier</h3>
-        <p style="color:var(--text-muted); font-size:13px; margin-bottom:22px;">
-            Buy Reseller or Pro Reseller status instantly using your wallet balance. ($1 = ₹65)
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:22px;" id="reseller-upgrade-subtitle">
+            Buy Reseller, Pro Reseller, or Ultimate Pro Reseller status instantly using your wallet balance.
         </p>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px;">
             <div id="plan-box-reseller" style="background: rgba(3,4,7,0.7); border: 1px solid rgba(0,240,255,0.35); border-radius: 16px; padding: 22px; text-align: center;">
                 <h4 style="color: var(--neon-cyan); font-size: 16px; font-weight: 800; margin-bottom: 6px;">RESELLER</h4>
-                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 16px;">Get Reseller Pricing on all panels ($3)</p>
-                <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;">₹195 <span style="font-size: 11px; color: var(--text-muted);">($3)</span></div>
+                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 16px;">Get Reseller Pricing on all panels</p>
+                <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;" id="reseller-plan-price">₹195</div>
                 <button class="btn btn-primary" onclick="buyResellerTier('Silver', 195, 'Reseller')">BUY RESELLER</button>
             </div>
             
             <div id="plan-box-pro-reseller" style="background: rgba(3,4,7,0.7); border: 1px solid var(--neon-pro); border-radius: 16px; padding: 22px; text-align: center; position: relative;">
                 <div style="position: absolute; top: -10px; right: 12px; background: var(--neon-pro); color: #fff; font-size: 9px; font-weight: 800; padding: 4px 10px; border-radius: 6px;">6 Months Validity</div>
                 <h4 style="color: var(--neon-pro); font-size: 16px; font-weight: 800; margin-bottom: 6px;">PRO RESELLER</h4>
-                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 12px;">Pro Reseller 6 Months Validity | Low Prices All Products ($5)</p>
-                <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;">₹325 <span style="font-size: 11px; color: var(--text-muted);">($5)</span></div>
+                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 12px;">Pro Reseller 6 Months Validity | Low Prices All Products</p>
+                <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;" id="pro-reseller-plan-price">₹325</div>
                 <button class="btn btn-purchase" onclick="buyResellerTier('Pro Reseller', 325, 'Pro Reseller')">BUY PRO RESELLER</button>
             </div>
+
+            <div id="plan-box-ultimate-pro" style="background: rgba(3,4,7,0.7); border: 1px solid var(--neon-purple); border-radius: 16px; padding: 22px; text-align: center; position: relative;">
+                <div style="position: absolute; top: -10px; right: 12px; background: var(--neon-purple); color: #fff; font-size: 9px; font-weight: 800; padding: 4px 10px; border-radius: 6px;">VIP TOP TIER</div>
+                <h4 style="color: #e07cff; font-size: 16px; font-weight: 800; margin-bottom: 6px;">ULTIMATE PRO RESELLER</h4>
+                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 12px;" id="ultimate-pro-plan-desc">Your money will never deducted (Min ₹50 balance)</p>
+                <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;" id="ultimate-pro-plan-price">₹50</div>
+                <button class="btn btn-purchase" onclick="buyUltimateProReseller()">BUY ULTIMATE PRO</button>
+            </div>
+        </div>
+
+        <!-- PRO RESELLER ONLY CONVERT TO USD ACTION CARD -->
+        <div id="pro-convert-usd-card" class="pro-only-usd" style="background: rgba(236, 72, 153, 0.1); border: 1px dashed #ec4899; padding: 18px; border-radius: 14px; margin-bottom: 18px; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="font-size: 14px; font-weight: 800; color: #f9a8d4;">
+                <i class="fas fa-crown"></i> Convert to USD — Unlock Ultimate Pro Reseller
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted);" id="pro-convert-desc">
+                At least ₹50 balance required • Your money will never deducted
+            </p>
+            <button type="button" class="btn-usd-convert" onclick="openConvertUsdModal()">
+                <i class="fas fa-dollar-sign"></i> Convert to USD — Unlock Ultimate Pro Reseller
+            </button>
+        </div>
+
+        <!-- ULTIMATE PRO RESELLER CURRENCY MODE CARD -->
+        <div id="ultimate-currency-card" class="ultimate-only-usd" style="background: rgba(16, 185, 129, 0.1); border: 1px dashed #10b981; padding: 18px; border-radius: 14px; margin-bottom: 18px; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="font-size: 14px; font-weight: 800; color: #6ee7b7;">
+                <i class="fas fa-exchange-alt"></i> Ultimate Pro Reseller Currency Mode • Your money will never deducted
+            </div>
+            <button type="button" class="btn-usd-convert active-usd" onclick="toggleUltimateCurrencyMode()">
+                <i class="fas fa-coins"></i> <span id="ultimate-currency-card-label">Switch INR Mode</span>
+            </button>
         </div>
 
         <div id="reseller-already-bought-notice" class="hidden" style="background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success); padding: 22px; border-radius: 14px; text-align: center;">
             <i class="fas fa-check-circle" style="font-size: 38px; color: var(--success); margin-bottom: 12px;"></i>
             <h4 style="color: white; font-size: 16px; font-weight: 700;">You have reached the highest tier!</h4>
-            <p style="color: var(--text-muted); font-size: 12px; margin-top: 6px;">Your account is currently upgraded to <span id="current-active-tier-name" style="color: var(--neon-pro); font-weight: bold;">Pro Reseller</span> tier.</p>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 6px;">Your account is currently upgraded to <span id="current-active-tier-name" style="color: var(--neon-pro); font-weight: bold;">Ultimate Pro Reseller</span> tier. Your money will never deducted.</p>
             
             <div id="pro-timer-banner" class="hidden" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(16,185,129,0.4);">
                 <div style="font-size: 11px; font-weight: 700; color: var(--neon-cyan); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px;">
@@ -1047,7 +1135,7 @@
     </div>
 </div>
 
-<!-- PAGE: ADD MONEY (ZAP UPI SDK INTEGRATION) -->
+<!-- PAGE: ADD MONEY (ZAP UPI SDK INTEGRATION + QR/GATEWAY USD SUPPORT) -->
 <div class="page-content hidden" id="page-add-money">
 <div class="page-header"><h2 class="page-title">Add <span>Funds</span></h2></div>
 <div class="glass payment-settings-card">
@@ -1060,6 +1148,9 @@
 
 <div id="section-manual-deposit">
     <p style="color: var(--text-muted); font-size: 13px;"><i class="fas fa-camera"></i> Scan QR code or Copy UPI ID to make payment</p>
+    <div id="qr-usd-range-hint" class="ultimate-only-usd" style="justify-content:center; margin-top:10px; font-size:12px; font-weight:700; color:#34d399;">
+        <span id="qr-usd-range-text">USD Range: $0.01 - $941.18</span>
+    </div>
     <div class="qr-image-container" id="display-qr-container">
     <i class="fas fa-qrcode" id="qr-placeholder" style="font-size: 50px; color: rgba(255,255,255,0.12);"></i>
     </div>
@@ -1068,7 +1159,8 @@
     <i class="fas fa-copy" style="color: var(--text-muted); font-size: 16px;"></i>
     </div>
     <div class="input-group">
-    <input id="add-amount" placeholder="Amount Sent (₹1 - ₹80,000)" required="" type="number" min="1" max="80000"/>
+    <label id="manual-amount-label">AMOUNT (₹1 - ₹80,000)</label>
+    <input id="add-amount" placeholder="Amount Sent (₹1 - ₹80,000)" required="" type="number" step="any" min="0.01"/>
     </div>
     <div class="input-group">
     <input id="add-utr" placeholder="12 Digit UTR / Transaction ID" required="" type="text"/>
@@ -1080,7 +1172,6 @@
 </div>
 
 <div id="section-gateway-deposit" class="hidden">
-    
     <div class="gw-method-grid">
         <button type="button" class="gw-method-btn active" id="gw-btn-upi" onclick="selectGatewaySubMethod('upi')">INSTANT UPI</button>
         <button type="button" class="gw-method-btn" id="gw-btn-binance" onclick="selectGatewaySubMethod('binance')">BINANCE / USDT</button>
@@ -1096,8 +1187,8 @@
         </button>
 
         <div class="input-group">
-            <label>AMOUNT (₹1 - ₹80,000)</label>
-            <input id="gw-upi-amount" placeholder="Min ₹1, Max ₹80,000" type="number" min="1" max="80000"/>
+            <label id="gw-upi-amount-label">AMOUNT (₹1 - ₹80,000)</label>
+            <input id="gw-upi-amount" placeholder="Min ₹1, Max ₹80,000" type="number" step="any" min="0.01"/>
         </div>
 
         <div class="input-group">
@@ -1115,9 +1206,7 @@
         <h3 id="gw-cs-title" style="color: white; font-size: 20px; font-weight: 800; margin-bottom: 8px;">COMING SOON</h3>
         <p style="color: var(--text-muted); font-size: 13px; line-height: 1.5;">This automated gateway method is currently under integration and will be available soon. Please use <strong>INSTANT UPI</strong> or <strong>MANUAL UPI / QR</strong>.</p>
     </div>
-
 </div>
-
 </div>
 
 <div class="deposit-history-container">
@@ -1140,7 +1229,7 @@
 </div>
 <div class="profile-stat">
 <span style="color: var(--text-muted);"><i class="fas fa-wallet"></i> Current Balance</span>
-<strong style="color: var(--success); font-size: 16px;">₹ <span id="prof-bal">0.00</span></strong>
+<strong id="prof-bal" style="color: var(--success); font-size: 16px;">₹0.00</strong>
 </div>
 <div class="profile-stat">
 <span style="color: var(--text-muted);"><i class="fas fa-shopping-cart"></i> Total Purchases</span>
@@ -1148,11 +1237,11 @@
 </div>
 <div class="profile-stat">
 <span style="color: var(--text-muted);"><i class="fas fa-chart-line"></i> Total Spent</span>
-<strong style="color: var(--neon-cyan); font-size: 16px;">₹ <span id="prof-spent">0.00</span></strong>
+<strong id="prof-spent" style="color: var(--neon-cyan); font-size: 16px;">₹0.00</strong>
 </div>
 <div class="profile-stat">
 <span style="color: var(--text-muted);"><i class="fas fa-hand-holding-usd"></i> Affiliate Earnings</span>
-<strong style="color: var(--warning); font-size: 16px;">₹ <span id="prof-affiliate">0.00</span></strong>
+<strong id="prof-affiliate" style="color: var(--warning); font-size: 16px;">₹0.00</strong>
 </div>
 <div class="profile-stat">
 <span style="color: var(--text-muted);"><i class="fas fa-calendar-alt"></i> Joined Date</span>
@@ -1241,6 +1330,20 @@
 </a>
 </div>
 
+<!-- PRO RESELLER ONLY: CONVERT TO USD — UNLOCK ULTIMATE PRO RESELLER MODAL -->
+<div class="modal-overlay hidden" id="modal-convert-usd">
+<div class="modal" style="border-color: #ec4899; max-width: 420px;">
+    <i class="fas fa-dollar-sign" style="font-size: 46px; color: #ec4899; margin-bottom: 14px;"></i>
+    <h3 style="color: white; font-size: 18px; font-weight: 800; margin-bottom: 10px;">Convert to USD — Unlock Ultimate Pro Reseller</h3>
+    <p style="color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-bottom: 20px;" id="convert-usd-modal-summary">
+        At least ₹50 balance required • Your money will never deducted
+    </p>
+    <div style="display:flex; gap:12px;">
+        <button class="btn btn-outline" onclick="closeModal('modal-convert-usd')" style="flex:1; height:48px;">CANCEL</button>
+        <button class="btn btn-usd-convert" id="btn-ok-convert-usd" onclick="confirmOkToConvertUsd()" style="flex:1.4; height:48px; justify-content:center;">OK to Convert USD</button>
+    </div>
+</div>
+</div>
 <!-- COLOR THEME SELECTOR MODAL -->
 <div class="modal-overlay hidden" id="modal-theme">
 <div class="modal" style="max-width: 400px;">
@@ -1295,14 +1398,14 @@
         </div>
         <div class="checkout-row">
             <span>Original Price:</span>
-            <strong>₹<span id="chk-orig-price">0.00</span></strong>
+            <strong id="chk-orig-price">₹0.00</strong>
         </div>
         
         <div class="checkout-total">
             <span>To Pay:</span>
             <div>
                 <span id="chk-strike-price" class="strike-price hidden">₹0.00</span>
-                <span>₹<span id="chk-final-price">0.00</span></span>
+                <span id="chk-final-price">₹0.00</span>
             </div>
         </div>
     </div>
@@ -1360,6 +1463,7 @@
 </div>
 </div>
 </div>
+
 <!-- FIREBASE & APPLICATION LOGIC -->
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -1389,28 +1493,331 @@
         }
 
         let currentUser = null;
-        let userData = { balance: 0, isReseller: false, resellerTier: 'Normal', refCodeNum: 1, totalSpend: 0, affiliateEarnings: 0, proExpiry: null };
+        let userData = { balance: 0, isReseller: false, resellerTier: 'Normal', isUltimateProReseller: false, refCodeNum: 1, totalSpend: 0, affiliateEarnings: 0, proExpiry: null, usdMode: false };
         let paymentSettings = { upiId: "Not Set", qrImage: null };
         let gatewaySettings = { enabled: true, zapApiKey: "", zapSecret: "", merchantUpi: "" };
+        let usdPricingConfig = { ultimateProInr: 50, usdRate: 85, ultimateProMultiplier: 1 };
         let activeTransferUid = null;
         
         let selectedGameFilter = 'all';
         let selectedDeviceFilter = 'all';
         let proTimerInterval = null;
 
-        const ZAP_API_KEY = "zap27cbbf853d59867336c27140625a4b06";
+        let isUsdMode = localStorage.getItem('ff_ultimate_usd_mode') === 'true';
 
-        window.lastPushedNoticeMsg = localStorage.getItem("lastPushedNoticeMsg") || "";
-        window.triggerPhoneNotificationBar = (titleText, messageText) => {
-            const cleanMsg = String(messageText || "").trim();
-            if (!cleanMsg || cleanMsg === window.lastPushedNoticeMsg) return;
-            window.lastPushedNoticeMsg = cleanMsg;
-            localStorage.setItem("lastPushedNoticeMsg", cleanMsg);
+        function isCurrentUserProReseller() {
+            const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
+            return tier === 'Pro Reseller';
+        }
 
-            if (window.AndroidNotice && typeof window.AndroidNotice.showNativeNotification === "function") {
-                window.AndroidNotice.showNativeNotification(titleText || "FF.PANEL MIG", cleanMsg);
+        function isCurrentUserUltimatePro() {
+            const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
+            return tier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller === true;
+        }
+
+        function applyTierUsdBodyClass() {
+            document.body.classList.remove('tier-normal', 'tier-reseller', 'tier-pro-reseller', 'tier-ultimate-pro');
+            const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
+
+            if (isCurrentUserUltimatePro()) {
+                document.body.classList.add('tier-ultimate-pro');
+            } else if (tier === 'Pro Reseller') {
+                document.body.classList.add('tier-pro-reseller');
+                isUsdMode = false;
+                localStorage.setItem('ff_ultimate_usd_mode', 'false');
+            } else if (tier === 'Silver' || tier === 'Reseller' || userData.isReseller) {
+                document.body.classList.add('tier-reseller');
+                isUsdMode = false;
+                localStorage.setItem('ff_ultimate_usd_mode', 'false');
+            } else {
+                document.body.classList.add('tier-normal');
+                isUsdMode = false;
+                localStorage.setItem('ff_ultimate_usd_mode', 'false');
+            }
+        }
+
+        function getRequiredMinBalanceForConvert() {
+            const baseInr = parseFloat(usdPricingConfig.ultimateProInr ?? usdPricingConfig.ultimateProUsd ?? 50);
+            const mult = parseFloat(usdPricingConfig.ultimateProMultiplier) || 1;
+            const configured = +(baseInr * mult).toFixed(2);
+            return Math.max(50, isNaN(configured) ? 50 : configured);
+        }
+
+        function getUsdRateForUser() {
+            return parseFloat(usdPricingConfig.usdRate) || 85;
+        }
+
+        window.handleNavbarWalletClick = () => {
+            if (isCurrentUserProReseller()) {
+                openConvertUsdModal();
+            } else {
+                navigate('add-money');
             }
         };
+
+        window.openConvertUsdModal = () => {
+            if (!currentUser) return showToast("Please login first!", "error");
+            if (!isCurrentUserProReseller()) {
+                return showToast("Convert to USD — Unlock Ultimate Pro Reseller is for Pro Resellers!", "warning");
+            }
+            const minReq = getRequiredMinBalanceForConvert();
+            const currentBal = parseFloat(userData.balance || 0);
+            const summaryEl = document.getElementById('convert-usd-modal-summary');
+
+            if (currentBal < minReq) {
+                if (summaryEl) {
+                    summaryEl.innerText = `At least ₹${minReq} balance required • Your money will never deducted`;
+                }
+                openModal('modal-convert-usd');
+                return showToast(`At least ₹${minReq} balance required • Your money will never deducted`, "error");
+            }
+
+            if (summaryEl) {
+                summaryEl.innerText = `At least ₹${minReq} balance required • Your money will never deducted`;
+            }
+            openModal('modal-convert-usd');
+        };
+
+        // Zero deduction on Convert to USD (requires at least ₹50 balance, never deducts balance)
+        window.confirmOkToConvertUsd = async () => {
+            if (!currentUser) return showToast("Please login first!", "error");
+            if (!isCurrentUserProReseller()) {
+                return showToast("Only Pro Resellers can Convert to USD!", "error");
+            }
+
+            const minReq = getRequiredMinBalanceForConvert();
+            const currentBal = parseFloat(userData.balance || 0);
+
+            if (currentBal < minReq) {
+                return showToast(`At least ₹${minReq} balance required • Your money will never deducted`, "error");
+            }
+
+            showLoader();
+            try {
+                const userRef = ref(db, `users/${currentUser.uid}`);
+                const expiryDate = new Date();
+                expiryDate.setMonth(expiryDate.getMonth() + 6);
+
+                isUsdMode = true;
+                localStorage.setItem('ff_ultimate_usd_mode', 'true');
+
+                await update(userRef, {
+                    resellerTier: 'Ultimate Pro Reseller',
+                    isReseller: true,
+                    isUltimateProReseller: true,
+                    usdMode: true,
+                    convertedAt: new Date().toISOString(),
+                    proExpiry: expiryDate.toISOString()
+                });
+
+                await set(push(ref(db, `notifications/${currentUser.uid}`)), {
+                    title: "Convert to USD — Unlock Ultimate Pro Reseller",
+                    message: "Unlocked Ultimate Pro Reseller (USD Mode active). Your money will never deducted.",
+                    read: false,
+                    timestamp: new Date().toISOString()
+                });
+
+                closeModal('modal-convert-usd');
+                showToast("Unlocked Ultimate Pro Reseller! Your money will never deducted.", "success");
+            } catch (e) {
+                console.error("Convert USD error:", e);
+                showToast("Error converting USD: " + e.message, "error");
+            } finally {
+                hideLoader();
+            }
+        };
+
+        window.buyUltimateProReseller = async () => {
+            if (!currentUser) return showToast("Please login first!", "error");
+            const minReq = getRequiredMinBalanceForConvert();
+            const currentBal = parseFloat(userData.balance || 0);
+
+            if (currentBal < minReq) {
+                return showToast(`At least ₹${minReq} balance required • Your money will never deducted`, "error");
+            }
+
+            showLoader();
+            try {
+                const userRef = ref(db, `users/${currentUser.uid}`);
+                const expiryDate = new Date();
+                expiryDate.setMonth(expiryDate.getMonth() + 6);
+
+                isUsdMode = true;
+                localStorage.setItem('ff_ultimate_usd_mode', 'true');
+
+                await update(userRef, {
+                    resellerTier: 'Ultimate Pro Reseller',
+                    isReseller: true,
+                    isUltimateProReseller: true,
+                    usdMode: true,
+                    proExpiry: expiryDate.toISOString()
+                });
+
+                showToast("Ultimate Pro Reseller active! Your money will never deducted.", "success");
+            } catch (e) {
+                showToast("Error activating Ultimate Pro Reseller: " + e.message, "error");
+            } finally {
+                hideLoader();
+            }
+        };
+
+        function initAdminUsdSync() {
+            onValue(ref(db, 'settings/usd_pricing'), (snap) => {
+                if (snap.exists()) {
+                    usdPricingConfig = { ...usdPricingConfig, ...snap.val() };
+                    refreshAllCurrencyDisplays();
+                }
+            });
+        }
+        initAdminUsdSync();
+
+        window.formatMoney = (inrAmount) => {
+            const num = parseFloat(inrAmount || 0);
+            if (isUsdMode && isCurrentUserUltimatePro()) {
+                const rate = getUsdRateForUser();
+                const usdVal = num / rate;
+                return `$${usdVal.toFixed(2)}`;
+            }
+            return `₹${num.toFixed(2)}`;
+        };
+
+        function updateDepositRangeLabels() {
+            const rate = getUsdRateForUser();
+            const showUsd = isUsdMode && isCurrentUserUltimatePro();
+
+            const minUsd = (1 / rate).toFixed(2);
+            const maxUsd = (80000 / rate).toFixed(2);
+
+            const manualLabel = document.getElementById('manual-amount-label');
+            const manualInput = document.getElementById('add-amount');
+            const gwLabel = document.getElementById('gw-upi-amount-label');
+            const gwInput = document.getElementById('gw-upi-amount');
+            const qrUsdRangeText = document.getElementById('qr-usd-range-text');
+
+            if (showUsd) {
+                if (manualLabel) manualLabel.innerText = `AMOUNT ($${minUsd} - $${maxUsd})`;
+                if (manualInput) manualInput.placeholder = `Amount Sent ($${minUsd} - $${maxUsd})`;
+                if (gwLabel) gwLabel.innerText = `AMOUNT ($${minUsd} - $${maxUsd})`;
+                if (gwInput) gwInput.placeholder = `Min $${minUsd}, Max $${maxUsd}`;
+                if (qrUsdRangeText) qrUsdRangeText.innerText = `USD Range: $${minUsd} - $${maxUsd}`;
+            } else {
+                if (manualLabel) manualLabel.innerText = `AMOUNT (₹1 - ₹80,000)`;
+                if (manualInput) manualInput.placeholder = `Amount Sent (₹1 - ₹80,000)`;
+                if (gwLabel) gwLabel.innerText = `AMOUNT (₹1 - ₹80,000)`;
+                if (gwInput) gwInput.placeholder = `Min ₹1, Max ₹80,000`;
+                if (qrUsdRangeText) qrUsdRangeText.innerText = `USD Range: $${minUsd} - $${maxUsd}`;
+            }
+        }
+
+        window.refreshAllCurrencyDisplays = () => {
+            applyTierUsdBodyClass();
+            updateDepositRangeLabels();
+
+            const balFormatted = formatMoney(userData.balance || 0);
+            const navBal = document.getElementById('nav-balance');
+            const resBal = document.getElementById('reseller-display-bal');
+            const profBal = document.getElementById('prof-bal');
+            const profSpent = document.getElementById('prof-spent');
+            const profAff = document.getElementById('prof-affiliate');
+
+            if (navBal) navBal.innerText = balFormatted;
+            if (resBal) resBal.innerText = balFormatted;
+            if (profBal) profBal.innerText = balFormatted;
+            if (profSpent) profSpent.innerText = formatMoney(userData.totalSpend || 0);
+            if (profAff) profAff.innerText = formatMoney(userData.affiliateEarnings || 0);
+
+            const ultBtnLabel = document.getElementById('ultimate-currency-label');
+            const ultCardLabel = document.getElementById('ultimate-currency-card-label');
+            if (ultBtnLabel) {
+                ultBtnLabel.innerText = isUsdMode ? "Switch INR Mode" : "Switch USD Mode";
+            }
+            if (ultCardLabel) {
+                ultCardLabel.innerText = isUsdMode ? "Switch INR Mode" : "Switch USD Mode";
+            }
+
+            const minReq = getRequiredMinBalanceForConvert();
+            const proMinNote = document.getElementById('pro-min-balance-note');
+            const proConvertDesc = document.getElementById('pro-convert-desc');
+            const ultPlanDesc = document.getElementById('ultimate-pro-plan-desc');
+            if (proMinNote) proMinNote.innerText = `At least ₹${minReq} balance required • Your money will never deducted`;
+            if (proConvertDesc) proConvertDesc.innerText = `At least ₹${minReq} balance required • Your money will never deducted`;
+            if (ultPlanDesc) ultPlanDesc.innerText = `Your money will never deducted (Min ₹${minReq} balance)`;
+
+            const resellerPlanPrice = document.getElementById('reseller-plan-price');
+            const proPlanPrice = document.getElementById('pro-reseller-plan-price');
+            const ultPlanPrice = document.getElementById('ultimate-pro-plan-price');
+
+            if (resellerPlanPrice) resellerPlanPrice.innerText = "₹195";
+            if (proPlanPrice) proPlanPrice.innerText = "₹325";
+            if (ultPlanPrice) ultPlanPrice.innerText = `₹${minReq.toFixed(0)}`;
+
+            const checkinRange = document.getElementById('checkin-range-text');
+            if (checkinRange) {
+                checkinRange.innerText = (isUsdMode && isCurrentUserUltimatePro())
+                    ? `${formatMoney(0.40)} to ${formatMoney(1.00)}`
+                    : `₹0.40 to ₹1.00`;
+            }
+
+            const spinMax = document.getElementById('spin-max-text');
+            if (spinMax) {
+                spinMax.innerText = (isUsdMode && isCurrentUserUltimatePro())
+                    ? formatMoney(5.00)
+                    : `₹5.00`;
+            }
+
+            if (typeof drawSpinWheel === 'function') drawSpinWheel(currentAngle);
+            if (currentUser) {
+                fetchPanels();
+                fetchDepositHistory();
+                initGlobalHistoryListener();
+            }
+        };
+
+        // Switching to INR Mode reverts back to Pro Reseller with zero money deduction
+        window.toggleUltimateCurrencyMode = async () => {
+            if (!isCurrentUserUltimatePro()) {
+                return showToast("Currency Mode is available for Ultimate Pro Resellers!", "warning");
+            }
+            if (!currentUser) return showToast("Please login first!", "error");
+
+            if (isUsdMode) {
+                showLoader();
+                try {
+                    isUsdMode = false;
+                    localStorage.setItem('ff_ultimate_usd_mode', 'false');
+                    await update(ref(db, `users/${currentUser.uid}`), {
+                        resellerTier: 'Pro Reseller',
+                        isReseller: true,
+                        isUltimateProReseller: false,
+                        usdMode: false
+                    });
+                    showToast("Switched to INR Mode — Back to Pro Reseller! Your money will never deducted.", "success");
+                } catch (e) {
+                    console.error("Revert to Pro Reseller error:", e);
+                    showToast("Error switching to INR Mode: " + e.message, "error");
+                } finally {
+                    hideLoader();
+                }
+            } else {
+                const minReq = getRequiredMinBalanceForConvert();
+                if (parseFloat(userData.balance || 0) < minReq) {
+                    return showToast(`At least ₹${minReq} balance required • Your money will never deducted`, "error");
+                }
+                isUsdMode = true;
+                localStorage.setItem('ff_ultimate_usd_mode', 'true');
+                try {
+                    await update(ref(db, `users/${currentUser.uid}`), { usdMode: true });
+                } catch (e) {
+                    console.warn("USD mode sync warning:", e);
+                }
+                refreshAllCurrencyDisplays();
+                showToast("Switched to USD Mode ($) • Your money will never deducted", "success");
+            }
+        };
+
+        window.toggleUsdMode = window.toggleUltimateCurrencyMode;
+
+        const ZAP_API_KEY = "zap27cbbf853d59867336c27140625a4b06";
 
         const loader = document.getElementById('loader');
         const secValidationScreen = document.getElementById('security-validation-screen');
@@ -1491,6 +1898,7 @@
                 btnManual.style.cssText = 'flex:1; height:44px; font-size:11px; border-color:var(--neon-cyan); color:var(--neon-cyan);';
                 selectGatewaySubMethod('upi');
             }
+            updateDepositRangeLabels();
         };
 
         window.selectGatewaySubMethod = (method) => {
@@ -1574,7 +1982,7 @@
                         let currentBal = parseFloat(userSnap.val().balance || 0);
                         let addedAmt = parseFloat(window.currentZapAmount || 0);
                         await update(userRef, { balance: currentBal + addedAmt });
-                        showToast(`₹${addedAmt} added to your wallet successfully!`, "success");
+                        showToast(`${formatMoney(addedAmt)} added to your wallet successfully!`, "success");
                     }
 
                     fetchDepositHistory();
@@ -1601,13 +2009,15 @@
         window.initiateZapUpiPayment = async () => {
             if(!currentUser) return showToast("Please login first!", "error");
             
-            const amount = parseFloat(document.getElementById('gw-upi-amount').value);
+            let rawAmount = parseFloat(document.getElementById('gw-upi-amount').value);
             const mobile = document.getElementById('gw-upi-mobile').value.trim();
 
-            if(!amount || amount < 1 || amount > 80000) return showToast("Please enter a valid amount between ₹1 and ₹80,000", "error");
+            const amountInr = (isUsdMode && isCurrentUserUltimatePro()) ? +(rawAmount * getUsdRateForUser()).toFixed(2) : rawAmount;
+
+            if(!amountInr || amountInr < 1 || amountInr > 80000) return showToast("Please enter a valid amount between ₹1 and ₹80,000", "error");
             if(!mobile || mobile.length < 10) return showToast("Please enter a valid 10-digit mobile number", "error");
 
-            window.currentZapAmount = amount;
+            window.currentZapAmount = amountInr;
             window.currentZapMobile = mobile;
 
             showLoader();
@@ -1616,7 +2026,7 @@
                 {
                     zap_key: ZAP_API_KEY,
                     order_id: "ORD" + Date.now(),
-                    amount: amount.toString(),
+                    amount: amountInr.toString(),
                     customer_mobile: mobile,
                     remark: "Wallet Deposit | " + currentUser.uid
                 },
@@ -1634,21 +2044,24 @@
         };
 
         window.openGatewayFromCheckout = () => {
-            const priceToPay = window.currentCheckout.finalPrice || 0;
+            const priceToPayInr = window.currentCheckout.finalPriceInr !== undefined ? window.currentCheckout.finalPriceInr : (window.currentCheckout.finalPrice || 0);
             closeModal('modal-checkout');
             navigate('add-money');
             switchAddMoneyTab('gateway');
-            document.getElementById('gw-upi-amount').value = priceToPay.toFixed(2);
-            showToast(`Enter your mobile number to pay ₹${priceToPay.toFixed(2)} via Zap UPI`, "warning");
+            const displayAmt = (isUsdMode && isCurrentUserUltimatePro())
+                ? (priceToPayInr / getUsdRateForUser()).toFixed(2)
+                : Number(priceToPayInr).toFixed(2);
+            document.getElementById('gw-upi-amount').value = displayAmt;
+            showToast(`Enter your mobile number to pay ${formatMoney(priceToPayInr)} via Zap UPI`, "warning");
         };
 
         let wheelSlices = [
-            { label: '₹0.50', color: '#00f0ff', value: 0.50 },
-            { label: '₹1.00', color: '#9d00ff', value: 1.00 },
-            { label: '₹2.00', color: '#ff007f', value: 2.00 },
-            { label: '₹3.00', color: '#f59e0b', value: 3.00 },
-            { label: '₹5.00', color: '#10b981', value: 5.00 },
-            { label: '₹0.20', color: '#f43f5e', value: 0.20 }
+            { labelInr: '₹0.50', color: '#00f0ff', value: 0.50 },
+            { labelInr: '₹1.00', color: '#9d00ff', value: 1.00 },
+            { labelInr: '₹2.00', color: '#ff007f', value: 2.00 },
+            { labelInr: '₹3.00', color: '#f59e0b', value: 3.00 },
+            { labelInr: '₹5.00', color: '#10b981', value: 5.00 },
+            { labelInr: '₹0.20', color: '#f43f5e', value: 0.20 }
         ];
 
         let currentAngle = 0;
@@ -1663,7 +2076,7 @@
                         if(rewardsArr.length > 0) {
                             const colorsPalette = ['#00f0ff', '#9d00ff', '#ff007f', '#f59e0b', '#10b981', '#f43f5e', '#38bdf8', '#c084fc'];
                             wheelSlices = rewardsArr.map((val, idx) => ({
-                                label: `₹${val.toFixed(2)}`,
+                                labelInr: `₹${val.toFixed(2)}`,
                                 color: colorsPalette[idx % colorsPalette.length],
                                 value: val
                             }));
@@ -1691,6 +2104,7 @@
             wheelSlices.forEach((slice, i) => {
                 const startAngle = i * arc;
                 const endAngle = (i + 1) * arc;
+                const sliceText = (isUsdMode && isCurrentUserUltimatePro()) ? formatMoney(slice.value) : (slice.labelInr || `₹${slice.value.toFixed(2)}`);
 
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
@@ -1707,7 +2121,7 @@
                 ctx.textAlign = 'right';
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 16px Poppins';
-                ctx.fillText(slice.label, radius - 28, 6);
+                ctx.fillText(sliceText, radius - 28, 6);
                 ctx.restore();
             });
 
@@ -1802,8 +2216,9 @@
                     lastSpinTime: new Date().toISOString()
                 });
 
-                document.getElementById('spin-result-display').innerHTML = `🎉 Congratulations! You won ₹${wonAmount.toFixed(2)}`;
-                showToast(`Won ₹${wonAmount.toFixed(2)} from Spin Wheel!`, "success");
+                const formattedWon = formatMoney(wonAmount);
+                document.getElementById('spin-result-display').innerHTML = `🎉 Congratulations! You won ${formattedWon}`;
+                showToast(`Won ${formattedWon} from Spin Wheel!`, "success");
             } catch(e) {
                 showToast("Error updating wallet balance", "error");
             } finally {
@@ -1854,7 +2269,6 @@
                     if (marqueeText) marqueeText.innerText = noticeVal;
                     if (marqueeBar) marqueeBar.classList.remove('hidden');
                     if (adminNoticeText) adminNoticeText.innerText = noticeVal;
-                    window.triggerPhoneNotificationBar("FF.PANEL MIG", noticeVal);
                 } else {
                     if (marqueeBar) marqueeBar.classList.add('hidden');
                     if (adminNoticeText) adminNoticeText.innerText = "Enjoy our fully automated instant delivery store. Use Daily Check-in bonus to earn free wallet cash every day!";
@@ -1876,7 +2290,6 @@
                     if(d.noticeText && marqueeText && marqueeBar) {
                         marqueeText.innerText = d.noticeText;
                         marqueeBar.classList.remove('hidden');
-                        window.triggerPhoneNotificationBar("FF.PANEL MIG", d.noticeText);
                     }
                     if(d.reviewsData) {
                         renderDynamicClientReviews(d.reviewsData);
@@ -2250,10 +2663,12 @@
                         balance: 0, 
                         isReseller: false, 
                         resellerTier: 'Normal',
+                        isUltimateProReseller: false,
                         totalSpend: 0,
                         affiliateEarnings: 0,
                         refCodeNum: assignedRefNum,
                         referredBy: refCodeInput || "",
+                        usdMode: false,
                         createdAt: new Date().toISOString()
                     });
                 }
@@ -2324,10 +2739,12 @@
                     balance: 0, 
                     isReseller: false, 
                     resellerTier: 'Normal',
+                    isUltimateProReseller: false,
                     totalSpend: 0,
                     affiliateEarnings: 0,
                     refCodeNum: assignedRefNum,
                     referredBy: refCode || "",
+                    usdMode: false,
                     createdAt: new Date().toISOString()
                 });
                 showToast("Account Created Successfully!");
@@ -2420,14 +2837,29 @@
                         return;
                     }
 
-                    if (userData.resellerTier === 'Pro Reseller' && userData.proExpiry) {
+                    const userTier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
+                    const isPro = userTier === 'Pro Reseller';
+                    const isUltPro = userTier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller === true;
+
+                    if (isUltPro) {
+                        if (typeof userData.usdMode === 'boolean') {
+                            isUsdMode = userData.usdMode;
+                            localStorage.setItem('ff_ultimate_usd_mode', String(isUsdMode));
+                        }
+                    } else {
+                        isUsdMode = false;
+                        localStorage.setItem('ff_ultimate_usd_mode', 'false');
+                    }
+
+                    if ((isPro || isUltPro) && userData.proExpiry) {
                         if (new Date().getTime() > new Date(userData.proExpiry).getTime()) {
                             await update(ref(db, `users/${currentUser.uid}`), {
                                 resellerTier: 'Silver',
                                 isReseller: true,
+                                isUltimateProReseller: false,
                                 proExpiry: null
                             });
-                            showToast("Your Pro Reseller validity has expired. Downgraded to Reseller.", "warning");
+                            showToast("Your Pro/Ultimate validity has expired. Downgraded to Reseller.", "warning");
                             return;
                         } else {
                             startProExpiryCountdown(userData.proExpiry);
@@ -2437,34 +2869,36 @@
                         if(proTimerInterval) clearInterval(proTimerInterval);
                     }
 
-                    const bal = parseFloat(userData.balance || 0).toFixed(2);
-                    document.getElementById('nav-balance').innerText = bal;
-                    document.getElementById('reseller-display-bal').innerText = bal;
-                    document.getElementById('prof-bal').innerText = bal;
                     document.getElementById('prof-email').innerText = userData.email;
-                    document.getElementById('prof-affiliate').innerText = parseFloat(userData.affiliateEarnings || 0).toFixed(2);
-                    
-                    const userTier = userData.resellerTier || (userData.isReseller ? 'Gold' : 'Normal');
                     document.getElementById('user-tier-badge').innerText = userTier.toUpperCase();
                     document.getElementById('prof-role').innerText = userTier.toUpperCase() + (userTier !== 'Normal' ? ' RESELLER' : ' USER');
                     
                     const boxReseller = document.getElementById('plan-box-reseller');
                     const boxProReseller = document.getElementById('plan-box-pro-reseller');
+                    const boxUltPro = document.getElementById('plan-box-ultimate-pro');
                     const alreadyNotice = document.getElementById('reseller-already-bought-notice');
                     const activeTierNameSpan = document.getElementById('current-active-tier-name');
 
-                    if (userTier === 'Pro Reseller') {
+                    if (isUltPro) {
                         if(boxReseller) boxReseller.classList.add('hidden');
                         if(boxProReseller) boxProReseller.classList.add('hidden');
+                        if(boxUltPro) boxUltPro.classList.add('hidden');
                         if(alreadyNotice) alreadyNotice.classList.remove('hidden');
-                        if(activeTierNameSpan) activeTierNameSpan.innerText = 'Pro Reseller';
+                        if(activeTierNameSpan) activeTierNameSpan.innerText = 'Ultimate Pro Reseller';
+                    } else if (isPro) {
+                        if(boxReseller) boxReseller.classList.add('hidden');
+                        if(boxProReseller) boxProReseller.classList.add('hidden');
+                        if(boxUltPro) boxUltPro.classList.remove('hidden');
+                        if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     } else if (userTier === 'Silver' || userData.isReseller === true) {
                         if(boxReseller) boxReseller.classList.add('hidden');
                         if(boxProReseller) boxProReseller.classList.remove('hidden');
+                        if(boxUltPro) boxUltPro.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     } else {
                         if(boxReseller) boxReseller.classList.remove('hidden');
                         if(boxProReseller) boxProReseller.classList.remove('hidden');
+                        if(boxUltPro) boxUltPro.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     }
 
@@ -2488,6 +2922,7 @@
                         document.getElementById('reseller-management-box').classList.add('hidden');
                     }
                 }
+                refreshAllCurrencyDisplays();
                 fetchPanels();
                 hideLoader();
             });
@@ -2550,7 +2985,7 @@
                     lastCheckin: new Date().toISOString()
                 });
 
-                showToast(`Success! You received ₹${randomBonus} daily bonus!`, "success");
+                showToast(`Success! You received ${formatMoney(randomBonus)} daily bonus!`, "success");
                 checkDailyCheckinStatus();
             } catch(e) {
                 showToast("Error claiming bonus", "error");
@@ -2561,7 +2996,7 @@
 
         window.buyResellerTier = async (tierName, costInr, displayName) => {
             if (userData.balance < costInr) {
-                return showToast(`Insufficient balance! You need ₹${costInr} to buy ${displayName}.`, "error");
+                return showToast(`Insufficient balance! You need ${formatMoney(costInr)} to buy ${displayName}.`, "error");
             }
 
             showLoader();
@@ -2575,10 +3010,11 @@
                     balance: currentBal - costInr,
                     totalSpend: currentSpend + costInr,
                     resellerTier: tierName,
-                    isReseller: true
+                    isReseller: true,
+                    isUltimateProReseller: tierName === 'Ultimate Pro Reseller'
                 };
 
-                if (tierName === 'Pro Reseller') {
+                if (tierName === 'Pro Reseller' || tierName === 'Ultimate Pro Reseller') {
                     let expiryDate = new Date();
                     expiryDate.setMonth(expiryDate.getMonth() + 6);
                     updateObj.proExpiry = expiryDate.toISOString();
@@ -2627,8 +3063,8 @@
                     const uTier = u.resellerTier || 'Normal';
                     let actionHtml = '';
 
-                    if (myRole === 'Pro Reseller') {
-                        let isPro = uTier === 'Pro Reseller';
+                    if (myRole === 'Pro Reseller' || myRole === 'Ultimate Pro Reseller') {
+                        let isPro = uTier === 'Pro Reseller' || uTier === 'Ultimate Pro Reseller';
                         actionHtml = `
                             <button class="btn btn-purchase" style="height:36px; padding:0 12px; font-size:11px;" onclick="proResellerAssign('${u.uid}', '${isPro ? 'Normal' : 'Pro Reseller'}')">
                                 ${isPro ? 'Make Normal' : 'Make Pro Reseller'}
@@ -2650,12 +3086,12 @@
                     card.innerHTML = `
                         <div>
                             <strong style="color:white; font-size:14px; display:block;">${u.email}</strong>
-                            <span style="font-size:11px; color:var(--text-muted);">Balance: ₹${parseFloat(u.balance || 0).toFixed(2)} | Tier: <span style="color:var(--neon-cyan);">${uTier}</span></span>
+                            <span style="font-size:11px; color:var(--text-muted);">Balance: ${formatMoney(u.balance || 0)} | Tier: <span style="color:var(--neon-cyan);">${uTier}</span></span>
                         </div>
                         <div style="display:flex; gap:8px;">
                             ${actionHtml}
                             <button class="btn btn-primary" style="height:36px; padding:0 12px; font-size:11px;" onclick="openTransferModal('${u.uid}', '${u.email}')">
-                                Transfer ₹
+                                Transfer
                             </button>
                         </div>
                     `;
@@ -2670,7 +3106,7 @@
                 if (targetRole === 'Pro Reseller') {
                     if (userData.balance < 100) {
                         hideLoader();
-                        return showToast("You need at least ₹100 in your wallet to assign Pro Reseller status.", "error");
+                        return showToast(`You need at least ${formatMoney(100)} in your wallet to assign Pro Reseller status.`, "error");
                     }
                     let newBal = userData.balance - 100;
                     await update(ref(db, `users/${currentUser.uid}`), { balance: newBal });
@@ -2683,11 +3119,12 @@
                         isReseller: true,
                         proExpiry: expiryDate.toISOString()
                     });
-                    showToast("Pro Reseller assigned for 1 month! ₹100 deducted from your balance.", "success");
+                    showToast(`Pro Reseller assigned for 1 month! ${formatMoney(100)} deducted from your balance.`, "success");
                 } else {
                     await update(ref(db, `users/${targetUid}`), {
                         resellerTier: 'Normal',
                         isReseller: false,
+                        isUltimateProReseller: false,
                         proExpiry: null
                     });
                     showToast("User changed to Normal successfully!");
@@ -2702,7 +3139,7 @@
         window.toggleUserResellerRole = async (targetUid, newStatus) => {
             showLoader();
             try {
-                await update(ref(db, `users/${targetUid}`), { isReseller: newStatus, resellerTier: newStatus ? 'Silver' : 'Normal', proExpiry: null });
+                await update(ref(db, `users/${targetUid}`), { isReseller: newStatus, resellerTier: newStatus ? 'Silver' : 'Normal', isUltimateProReseller: false, proExpiry: null });
                 showToast(newStatus ? "Granted Reseller Status (Silver)!" : "Changed Status to Normal User!");
             } catch (e) {
                 showToast("Error updating role", "error");
@@ -2719,8 +3156,11 @@
         };
 
         document.getElementById('btn-execute-transfer').onclick = async () => {
-            const amt = parseFloat(document.getElementById('transfer-amount').value);
+            let amt = parseFloat(document.getElementById('transfer-amount').value);
             if (!amt || amt <= 0) return showToast("Enter a valid amount", "error");
+            if (isUsdMode && isCurrentUserUltimatePro()) {
+                amt = amt * getUsdRateForUser();
+            }
             if (userData.balance < amt) return showToast("Insufficient balance in your wallet", "error");
 
             showLoader();
@@ -2732,7 +3172,7 @@
                     const receiverRef = ref(db, `users/${activeTransferUid}/balance`);
                     await runTransaction(receiverRef, (cur) => (cur || 0) + amt);
 
-                    showToast(`Transferred ₹${amt.toFixed(2)} successfully!`);
+                    showToast(`Transferred ${formatMoney(amt)} successfully!`);
                     closeModal('modal-transfer');
                 } else {
                     showToast("Transfer failed", "error");
@@ -2754,6 +3194,7 @@
             if(pageId === 'profile') fetchProfileStats();
             if(pageId === 'daily-checkin') checkDailyCheckinStatus();
             if(pageId === 'support') fetchUserTickets();
+            refreshAllCurrencyDisplays();
             window.scrollTo(0,0);
         };
 
@@ -2779,7 +3220,7 @@
                     if(paymentSettings.qrImage && paymentSettings.qrImage.length > 5) {
                         qrContainer.innerHTML = `<img src="${paymentSettings.qrImage}" alt="QR Code">`;
                     } else {
-                        qrContainer.innerHTML = `<i class="fas fa-qrcode" style="font-size: 50px; color: rgba(255,255,255,0.12);"></i><p style="font-size:12px; color:var(--text-muted); position:absolute; bottom:20px;">No QR Uploaded</p>`;
+                        qrContainer.innerHTML = `<i class="fas fa-qrcode" id="qr-placeholder" style="font-size: 50px; color: rgba(255,255,255,0.12);"></i><p style="font-size:12px; color:var(--text-muted); position:absolute; bottom:20px;">No QR Uploaded</p>`;
                     }
                 }
             });
@@ -2893,7 +3334,9 @@
                             
                             let activePrice = planData.price;
                             let userTier = userData.resellerTier || 'Normal';
-                            if (userTier === 'Pro Reseller') {
+                            if (userTier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller) {
+                                activePrice = planData.ultimateProPrice !== undefined ? planData.ultimateProPrice : (planData.proResellerPrice !== undefined ? planData.proResellerPrice : (planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price));
+                            } else if (userTier === 'Pro Reseller') {
                                 activePrice = planData.proResellerPrice !== undefined ? planData.proResellerPrice : (planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price);
                             } else if (userData.isReseller || userTier !== 'Normal') {
                                 activePrice = planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price;
@@ -2907,7 +3350,7 @@
                                 <div class="plan-row-item">
                                     <div class="plan-info-text">
                                         <span class="p-label">${labelText}</span>
-                                        <span class="p-price">₹${activePrice}</span>
+                                        <span class="p-price">${formatMoney(activePrice)}</span>
                                     </div>
                                     <div class="plan-action-box">
                                         <input type="number" class="plan-qty-input" id="qty-${panelId}-${planKey}" value="1" min="1" max="100" ${isMaint ? 'disabled' : ''}>
@@ -2995,7 +3438,7 @@
             const qtyInput = document.getElementById(`qty-${panelId}-${planKey}`);
             const qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
 
-            let totalPrice = unitPrice * qty;
+            let totalPriceInr = unitPrice * qty;
 
             window.currentCheckout = {
                 panelId: panelId,
@@ -3005,8 +3448,10 @@
                 label: planLabel,
                 quantity: qty,
                 unitPrice: unitPrice,
-                originalPrice: totalPrice,
-                finalPrice: totalPrice,
+                originalPrice: totalPriceInr,
+                originalPriceInr: totalPriceInr,
+                finalPrice: totalPriceInr,
+                finalPriceInr: totalPriceInr,
                 productPid: productPid
             };
             window.appliedCoupon = null;
@@ -3014,8 +3459,8 @@
             document.getElementById('chk-panel-name').innerText = panelName;
             document.getElementById('chk-plan-label').innerText = planLabel;
             document.getElementById('chk-qty').innerText = qty;
-            document.getElementById('chk-orig-price').innerText = totalPrice.toFixed(2);
-            document.getElementById('chk-final-price').innerText = totalPrice.toFixed(2);
+            document.getElementById('chk-orig-price').innerText = formatMoney(totalPriceInr);
+            document.getElementById('chk-final-price').innerText = formatMoney(totalPriceInr);
             
             document.getElementById('chk-coupon-input').value = '';
             document.getElementById('chk-strike-price').classList.add('hidden');
@@ -3028,7 +3473,7 @@
             let code = document.getElementById('chk-coupon-input').value.trim().toUpperCase();
             if(!code) return showToast('Enter a coupon code', 'warning');
 
-            let price = window.currentCheckout.originalPrice;
+            let priceInr = window.currentCheckout.originalPriceInr !== undefined ? window.currentCheckout.originalPriceInr : window.currentCheckout.originalPrice;
             const snap = await get(ref(db, `coupons/${code}`));
 
             if (!snap.exists()) return showToast("Invalid Coupon", "error");
@@ -3036,15 +3481,16 @@
             if (!coupon.status) return showToast("Coupon Disabled", "error");
             if (coupon.maxUse && coupon.used >= coupon.maxUse) return showToast("Coupon Expired", "error");
 
-            let discountAmount = (price * coupon.discount) / 100;
-            let finalPrice = price - discountAmount;
+            let discountAmount = (priceInr * coupon.discount) / 100;
+            let finalPriceInr = priceInr - discountAmount;
 
             window.appliedCoupon = coupon;
-            window.currentCheckout.finalPrice = finalPrice;
+            window.currentCheckout.finalPrice = finalPriceInr;
+            window.currentCheckout.finalPriceInr = finalPriceInr;
 
-            document.getElementById('chk-final-price').innerText = finalPrice.toFixed(2);
+            document.getElementById('chk-final-price').innerText = formatMoney(finalPriceInr);
             let strikeEl = document.getElementById('chk-strike-price');
-            strikeEl.innerText = '₹' + price.toFixed(2);
+            strikeEl.innerText = formatMoney(priceInr);
             strikeEl.classList.remove('hidden');
 
             let badgeEl = document.getElementById('chk-discount-badge');
@@ -3056,7 +3502,7 @@
 
         window.executePurchase = async () => {
             const checkout = window.currentCheckout;
-            const priceToPay = checkout.finalPrice;
+            const priceToPay = checkout.finalPriceInr !== undefined ? checkout.finalPriceInr : checkout.finalPrice;
             const btn = document.getElementById('btn-confirm-pay');
 
             if(userData.balance < priceToPay) {
@@ -3228,7 +3674,8 @@
         };
 
         document.getElementById('btn-submit-payment').onclick = async () => {
-            const amt = parseFloat(document.getElementById('add-amount').value);
+            let rawAmt = parseFloat(document.getElementById('add-amount').value);
+            const amt = (isUsdMode && isCurrentUserUltimatePro()) ? +(rawAmt * getUsdRateForUser()).toFixed(2) : rawAmt;
             const utr = document.getElementById('add-utr').value.trim();
             const phone = document.getElementById('add-phone').value.trim();
             const btn = document.getElementById('btn-submit-payment');
@@ -3266,6 +3713,7 @@
         };
 
         function fetchDepositHistory() {
+            if(!currentUser) return;
             onValue(ref(db, 'payments'), (snapshot) => {
                 const container = document.getElementById('deposit-history-list');
                 container.innerHTML = '';
@@ -3299,7 +3747,7 @@
                     div.className = 'deposit-item';
                     div.innerHTML = `
                         <div>
-                            <div style="font-weight:700; color:white; font-size:15px;">₹${parseFloat(dep.amount).toFixed(2)}</div>
+                            <div style="font-weight:700; color:white; font-size:15px;">${formatMoney(dep.amount)}</div>
                             <div style="font-size:11px; color:var(--text-muted);">UTR: ${dep.utr} | ${dateDisplay}${methodTag}</div>
                         </div>
                         <span class="dep-status ${statusClass}">${statusClass}</span>
@@ -3349,7 +3797,7 @@
                                     <p><i class="fas fa-tag"></i> ${displayLabel} | Qty: ${p.quantity || 1} | ${dateStr}</p>
                                     <div style="margin-top:6px;">${expiryBadge}</div>
                                 </div>
-                                <div class="hist-price">₹${parseFloat(p.price || 0).toFixed(2)}</div>
+                                <div class="hist-price">${formatMoney(p.price || 0)}</div>
                             </div>
                             
                             <div class="key-box">
@@ -3368,6 +3816,7 @@
         }
 
         function fetchProfileStats() {
+            if(!currentUser) return;
             get(ref(db, `purchases/${currentUser.uid}`)).then((snapshot) => {
                 let count = 0;
                 let totalSpent = 0;
@@ -3380,7 +3829,7 @@
                 }
                 
                 document.getElementById('prof-purchases').innerText = count;
-                document.getElementById('prof-spent').innerText = totalSpent.toFixed(2);
+                document.getElementById('prof-spent').innerText = formatMoney(totalSpent);
             });
         }
     
