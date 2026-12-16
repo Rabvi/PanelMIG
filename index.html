@@ -560,6 +560,67 @@
         .profile-stat { display: flex; justify-content: space-between; padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; align-items: center; flex-wrap: wrap; gap: 12px;}
         .profile-stat:last-child { border-bottom: none; }
 
+        /* RANKING BOARD STYLES */
+        .ranking-card-item {
+            background: rgba(3, 4, 7, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        .ranking-card-item:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+        .ranking-card-item.rank-top-1 {
+            border-color: rgba(245, 158, 11, 0.75);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(12, 16, 24, 0.85));
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.18);
+        }
+        .ranking-card-item.rank-top-2 {
+            border-color: rgba(0, 240, 255, 0.55);
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), rgba(12, 16, 24, 0.85));
+        }
+        .ranking-card-item.rank-top-3 {
+            border-color: rgba(157, 0, 255, 0.55);
+            background: linear-gradient(90deg, rgba(157, 0, 255, 0.12), rgba(12, 16, 24, 0.85));
+        }
+        .rank-position-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+        .rank-top-1 .rank-position-badge {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #030407;
+            border: none;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
+        }
+        .rank-top-2 .rank-position-badge {
+            background: linear-gradient(135deg, #00f0ff, #38bdf8);
+            color: #030407;
+            border: none;
+        }
+        .rank-top-3 .rank-position-badge {
+            background: linear-gradient(135deg, #9d00ff, #ff007f);
+            color: #ffffff;
+            border: none;
+        }
+
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3,4,7,0.9); z-index: 2000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 18px; overflow-y: auto; }
         .modal { background: var(--card-bg); border: 1px solid var(--neon-cyan); width: 100%; max-width: 460px; padding: 32px; border-radius: 24px; text-align: center; box-shadow: 0 0 70px rgba(0,240,255,0.3); animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); margin: auto; }
         @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -756,7 +817,7 @@
 <div id="main-app">
 <nav class="navbar glass">
 <div class="logo">
-<img id="site-logo" src="" style="height:30px; display:none; border-radius: 6px;"/>
+<img id="site-logo" src="" alt="Store Logo" style="height:30px; width:30px; object-fit:cover; display:none; border-radius: 6px;"/>
 <div class="logo-text-wrap">
     <div class="logo-line-1" id="site-name-1">RESELLER</div>
     <div class="logo-line-2" id="site-name-2">STORE</div>
@@ -770,13 +831,14 @@
 </div>
 <div class="dropdown glass" id="dropdown-menu">
 <div class="dropdown-item" onclick="navigate('home')"><i class="fas fa-th-large"></i> My Dashboard</div>
+<div class="dropdown-item" onclick="navigate('my-rankings')"><i class="fas fa-trophy" style="color:var(--warning);"></i> My Rankings</div>
 <div class="dropdown-item" onclick="navigate('profile')"><i class="fas fa-user-astronaut" style="color:var(--neon-cyan);"></i> My Profile</div>
 <div class="dropdown-item" onclick="navigate('add-money')"><i class="fas fa-plus-circle"></i> Add Funds</div>
 <div class="dropdown-item" onclick="navigate('history')"><i class="fas fa-key"></i> My Keys</div>
 <div class="dropdown-item" onclick="navigate('notifications')"><i class="fas fa-bell" style="color:var(--neon-purple);"></i> Notifications</div>
 <div class="dropdown-item" onclick="navigate('spin-wheel')"><i class="fas fa-dharmachakra" style="color:var(--warning);"></i> Lucky Spin Wheel (New)</div>
 <div class="dropdown-item" onclick="navigate('daily-checkin')"><i class="fas fa-calendar-check" style="color:var(--success);"></i> Daily Check-in Bonus</div>
-<div class="dropdown-item" onclick="navigate('coming-soon')"><i class="fas fa-clock" style="color:var(--neon-pro);"></i> Coming Soon Features</div>
+<div class="dropdown-item" onclick="navigate('coming-soon')"><i class="fas fa-clock" style="color:var(--neon-pro);"></i> Change Your PASSWORD</div>
 <div class="dropdown-item" onclick="navigate('reseller')"><i class="fas fa-users-cog" style="color:var(--neon-cyan);"></i> Reseller & Referral</div>
 <div class="dropdown-item" onclick="navigate('feedback')"><i class="fas fa-comments" style="color:var(--success);"></i> Feedback & Reviews</div>
 <div class="dropdown-item" onclick="navigate('support')"><i class="fas fa-headset" style="color:var(--warning);"></i> Support & Tickets</div>
@@ -919,6 +981,25 @@
 </div>
 </div>
 
+<!-- PAGE: MY RANKINGS -->
+<div class="page-content hidden" id="page-my-rankings">
+    <div class="page-header"><h2 class="page-title">My <span>Rankings</span></h2></div>
+
+    <div class="glass" style="padding: 32px 24px; max-width: 760px; margin: 0 auto; border: 1px solid rgba(245, 158, 11, 0.35);">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <i class="fas fa-trophy" style="font-size: 48px; color: var(--warning); margin-bottom: 10px; filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.55));"></i>
+            <h3 style="color: white; font-size: 22px; font-weight: 800;">Top Resellers & Buyers Leaderboard</h3>
+            <p style="color: var(--text-muted); font-size: 13px; margin-top: 6px;">
+                Ranked by highest deposit / key buy activity &amp; custom ranking order.
+            </p>
+        </div>
+
+        <div id="rankings-leaderboard-list">
+            <p style="text-align:center; color:var(--text-muted); padding:20px;">Loading rankings...</p>
+        </div>
+    </div>
+</div>
+
 <!-- PAGE: DAILY CHECK-IN BONUS -->
 <div class="page-content hidden" id="page-daily-checkin">
     <div class="page-header"><h2 class="page-title">Daily Check-In <span>Bonus</span></h2></div>
@@ -1017,10 +1098,36 @@
     </div>
 </div>
 
-<!-- PAGE: COMING SOON -->
+<!-- PAGE: COMING SOON (WITH CHANGE PASSWORD) -->
 <div class="page-content hidden" id="page-coming-soon">
-    <div class="page-header"><h2 class="page-title">Coming Soon <span>Features</span></h2></div>
+    <div class="page-header"><h2 class="page-title">COMING SOON MORE <span>Features</span></h2></div>
     
+    <div class="glass" style="padding: 36px 28px; max-width: 680px; margin: 0 auto 26px auto; border: 1px solid var(--neon-cyan);">
+        <h3 style="color: white; font-size: 20px; font-weight: 800; margin-bottom: 8px; text-align: center;">
+            <i class="fas fa-key" style="color: var(--neon-cyan);"></i> Change Account Password
+        </h3>
+        <p style="color: var(--text-muted); font-size: 13px; text-align: center; margin-bottom: 22px;">
+            Enter your Old Password, New Password, and Confirm Password to update your password.
+        </p>
+
+        <div class="input-group">
+            <label for="old-password-input">Old Password</label>
+            <input id="old-password-input" placeholder="Enter Old Password" type="password"/>
+        </div>
+        <div class="input-group">
+            <label for="new-password-input">New Password</label>
+            <input id="new-password-input" placeholder="Enter New Password (>6 chars)" type="password"/>
+        </div>
+        <div class="input-group">
+            <label for="confirm-password-input">Confirm Password</label>
+            <input id="confirm-password-input" placeholder="Confirm New Password" type="password"/>
+        </div>
+
+        <button class="btn btn-primary" id="btn-change-password" onclick="handleChangePassword()" style="height: 52px;">
+            <i class="fas fa-lock"></i> UPDATE PASSWORD
+        </button>
+    </div>
+
     <div class="glass" style="padding: 45px 28px; max-width: 680px; margin: 0 auto; text-align: center; border: 1px solid var(--neon-pro);">
         <i class="fas fa-rocket" style="font-size: 65px; color: var(--neon-pro); margin-bottom: 22px; filter: drop-shadow(0 0 25px rgba(255,0,127,0.6)); animation: bounceBar 1.2s infinite alternate;"></i>
         <h3 style="color: white; font-size: 25px; font-weight: 800; margin-bottom: 12px;">Exciting Updates On The Way!</h3>
@@ -1029,7 +1136,7 @@
         </p>
         <div style="background: rgba(3,4,7,0.7); border: 1px dashed rgba(255,255,255,0.18); border-radius: 16px; padding: 22px;">
             <div style="font-size: 13px; color: var(--neon-cyan); font-weight: 700; margin-bottom: 6px;"><i class="fas fa-bell"></i> Expected Release</div>
-            <div style="font-size: 16px; color: white; font-weight: 800;">Q3 2026 - Major Update v4.0</div>
+            <div style="font-size: 16px; color: white; font-weight: 800;">Q3 2027 - Major Update v5.0</div>
         </div>
     </div>
 </div>
@@ -1319,10 +1426,15 @@
     </div>
 </div>
 
-<!-- PAGE: HISTORY (MY KEYS) -->
+<!-- PAGE: HISTORY (MY KEYS + KEY HISTORY) -->
 <div class="page-content hidden" id="page-history">
 <div class="page-header"><h2 class="page-title">My <span>Keys</span></h2></div>
 <div class="history-list" id="history-container"></div>
+
+<div style="max-width: 820px; margin: 36px auto 0 auto;">
+    <div class="dashboard-section-title"><i class="fas fa-history"></i> &gt;&gt; KEY HISTORY</div>
+    <div class="history-list" id="key-history-container"></div>
+</div>
 </div>
 
 <a class="telegram-btn" href="#" id="global-telegram-btn" target="_blank" style="display: none;">
@@ -1467,7 +1579,7 @@
 <!-- FIREBASE & APPLICATION LOGIC -->
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } 
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut, updatePassword, EmailAuthProvider, reauthenticateWithCredential } 
             from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, set, get, onValue, push, runTransaction, update } 
             from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -1504,6 +1616,51 @@
         let proTimerInterval = null;
 
         let isUsdMode = localStorage.getItem('ff_ultimate_usd_mode') === 'true';
+
+        // --- LIVE BRANDING & LOGO SYNC FROM ADMIN PANEL ---
+        function applyBrandingObject(d) {
+            if (!d || typeof d !== 'object') return;
+
+            const logoImg = document.getElementById('site-logo');
+            const name1El = document.getElementById('site-name-1');
+            const name2El = document.getElementById('site-name-2');
+
+            const logoUrl = d.logoUrl || d.siteLogo || d.logo || d.brandLogo || d.image || d.icon || '';
+            if (logoImg && typeof logoUrl === 'string' && logoUrl.trim().length > 0) {
+                logoImg.src = logoUrl.trim();
+                logoImg.style.display = 'inline-block';
+                logoImg.onerror = () => { logoImg.style.display = 'none'; };
+            }
+
+            const line1 = d.siteName1 || d.storeName1 || d.titleLine1 || d.brandLine1 || '';
+            const line2 = d.siteName2 || d.storeName2 || d.titleLine2 || d.brandLine2 || '';
+            const fullName = d.siteName || d.storeName || d.brandName || d.title || '';
+
+            if (line1 && name1El) name1El.innerText = line1;
+            if (line2 && name2El) name2El.innerText = line2;
+
+            if (!line1 && !line2 && fullName && name1El && name2El) {
+                const parts = String(fullName).trim().split(/\s+/);
+                if (parts.length > 1) {
+                    name1El.innerText = parts.slice(0, -1).join(' ');
+                    name2El.innerText = parts[parts.length - 1];
+                } else {
+                    name1El.innerText = parts[0];
+                }
+            }
+        }
+
+        function initBrandingSync() {
+            const paths = ['settings/branding', 'settings/site', 'settings/general', 'branding', 'site_settings'];
+            paths.forEach(p => {
+                onValue(ref(db, p), (snap) => {
+                    if (snap.exists()) {
+                        applyBrandingObject(snap.val());
+                    }
+                });
+            });
+        }
+        initBrandingSync();
 
         function isCurrentUserProReseller() {
             const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
@@ -1578,7 +1735,6 @@
             openModal('modal-convert-usd');
         };
 
-        // Zero deduction on Convert to USD (requires at least ₹50 balance, never deducts balance)
         window.confirmOkToConvertUsd = async () => {
             if (!currentUser) return showToast("Please login first!", "error");
             if (!isCurrentUserProReseller()) {
@@ -1770,10 +1926,10 @@
                 fetchPanels();
                 fetchDepositHistory();
                 initGlobalHistoryListener();
+                initKeyHistoryListener();
             }
         };
 
-        // Switching to INR Mode reverts back to Pro Reseller with zero money deduction
         window.toggleUltimateCurrencyMode = async () => {
             if (!isCurrentUserUltimatePro()) {
                 return showToast("Currency Mode is available for Ultimate Pro Resellers!", "warning");
@@ -1875,6 +2031,127 @@
             showToast("Theme Updated Successfully!", "success");
             closeModal('modal-theme');
         };
+
+        // --- CHANGE PASSWORD IN COMING SOON ---
+        window.handleChangePassword = async () => {
+            if (!currentUser) return showToast("Please login first!", "error");
+
+            const oldPass = document.getElementById('old-password-input').value;
+            const newPass = document.getElementById('new-password-input').value;
+            const confirmPass = document.getElementById('confirm-password-input').value;
+
+            if (!oldPass) return showToast("Please enter your Old Password", "error");
+            if (!newPass || newPass.length < 6) return showToast("New Password must be at least 6 characters", "error");
+            if (newPass !== confirmPass) return showToast("New Password and Confirm Password do not match!", "error");
+
+            const btn = document.getElementById('btn-change-password');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> UPDATING...`;
+            showLoader();
+
+            try {
+                if (currentUser.email) {
+                    const credential = EmailAuthProvider.credential(currentUser.email, oldPass);
+                    await reauthenticateWithCredential(currentUser, credential);
+                }
+                await updatePassword(currentUser, newPass);
+                showToast("Password changed successfully!", "success");
+                document.getElementById('old-password-input').value = '';
+                document.getElementById('new-password-input').value = '';
+                document.getElementById('confirm-password-input').value = '';
+            } catch (err) {
+                console.error("Password update error:", err);
+                showToast(err.message || "Failed to change password. Check Old Password.", "error");
+            } finally {
+                hideLoader();
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-lock"></i> UPDATE PASSWORD`;
+            }
+        };
+
+        // --- MY RANKINGS LEADERBOARD ---
+        function fetchMyRankingsBoard() {
+            const container = document.getElementById('rankings-leaderboard-list');
+            if (!container) return;
+
+            onValue(ref(db, 'users'), (snap) => {
+                if (!snap.exists()) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-trophy"></i><p>No ranking data available yet.</p></div>`;
+                    return;
+                }
+
+                const usersArr = [];
+                snap.forEach((child) => {
+                    const u = child.val() || {};
+                    const displayName = (u.username || u.name || u.displayName || (u.email ? u.email.split('@')[0] : 'User') || child.key).toString().trim();
+                    const topScore = Math.max(
+                        parseFloat(u.monthlySpend) || 0,
+                        parseFloat(u.monthlyBuy) || 0,
+                        parseFloat(u.totalSpend) || 0,
+                        parseFloat(u.balance) || 0
+                    );
+                    const customRank = parseInt(u.customRank ?? u.rankOverride ?? 0) || 0;
+                    usersArr.push({
+                        uid: child.key,
+                        name: displayName,
+                        topScore,
+                        customRank
+                    });
+                });
+
+                usersArr.sort((a, b) => {
+                    const aPinned = a.customRank > 0;
+                    const bPinned = b.customRank > 0;
+                    if (aPinned && bPinned) return a.customRank - b.customRank;
+                    if (aPinned) return -1;
+                    if (bPinned) return 1;
+                    if (b.topScore !== a.topScore) return b.topScore - a.topScore;
+                    return a.name.localeCompare(b.name);
+                });
+
+                if (usersArr.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-trophy"></i><p>No ranked users found.</p></div>`;
+                    return;
+                }
+
+                container.innerHTML = usersArr.map((item, idx) => {
+                    const pos = idx + 1;
+                    const topClass = pos === 1 ? 'rank-top-1' : (pos === 2 ? 'rank-top-2' : (pos === 3 ? 'rank-top-3' : ''));
+                    const trophyIcon = pos === 1
+                        ? '<i class="fas fa-crown" style="color:#fbbf24;"></i>'
+                        : (pos === 2
+                            ? '<i class="fas fa-medal" style="color:#00f0ff;"></i>'
+                            : (pos === 3
+                                ? '<i class="fas fa-award" style="color:#ff007f;"></i>'
+                                : `#${pos}`));
+
+                    const isMe = currentUser && item.uid === currentUser.uid;
+
+                    return `
+                        <div class="ranking-card-item ${topClass}">
+                            <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                                <span class="rank-position-badge">${trophyIcon}</span>
+                                <div style="min-width:0;">
+                                    <div style="font-size:15px; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                        ${item.name}
+                                        ${isMe ? '<span style="margin-left:8px; font-size:10px; background:rgba(0,240,255,0.18); color:var(--neon-cyan); border:1px solid var(--neon-cyan); padding:2px 8px; border-radius:8px;">YOU</span>' : ''}
+                                    </div>
+                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+                                        ${pos === 1 ? 'Top #1 Deposit & Key Buyer' : (pos === 2 ? '#2 Top Reseller' : (pos === 3 ? '#3 Top Reseller' : `Rank #${pos} Member`))}
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="text-align:right; flex-shrink:0;">
+                                <span style="font-size:12px; font-weight:800; color:var(--success); background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); padding:5px 12px; border-radius:10px;">
+                                    ${formatMoney(item.topScore)}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+        fetchMyRankingsBoard();
 
         window.switchAddMoneyTab = (tab) => {
             const manualSec = document.getElementById('section-manual-deposit');
@@ -2281,6 +2558,7 @@
             onValue(ref(db, 'settings/pro_features'), (snap) => {
                 if(snap.exists()) {
                     const d = snap.val();
+                    applyBrandingObject(d);
                     const tickerEl = document.getElementById('live-purchase-ticker-text');
                     if(tickerEl && d.liveTicker) {
                         tickerEl.innerHTML = d.liveTicker;
@@ -2589,9 +2867,10 @@
             onValue(ref(db, 'support_links'), async (snap) => {
                 let data = snap.val();
                 if(data) {
+                    applyBrandingObject(data);
                     const waLink = data.whatsapp || '#';
-                    const tgLogin = data.telegram_login || '#';
-                    const tgDash = data.telegram_dashboard || '#';
+                    const tgLogin = data.telegram_login || data.share_link || data.share || '#';
+                    const tgDash = data.telegram_dashboard || data.telegram || data.share_link || '#';
 
                     document.getElementById('auth-wa-link').href = waLink;
                     document.getElementById('auth-wa-link-2').href = waLink;
@@ -2682,8 +2961,10 @@
                 fetchGatewaySettings();
                 initPromotions();
                 initGlobalHistoryListener();
+                initKeyHistoryListener();
                 checkDailyCheckinStatus();
                 fetchUserTickets();
+                fetchMyRankingsBoard();
                 navigate('home');
             } else {
                 currentUser = null;
@@ -3194,6 +3475,11 @@
             if(pageId === 'profile') fetchProfileStats();
             if(pageId === 'daily-checkin') checkDailyCheckinStatus();
             if(pageId === 'support') fetchUserTickets();
+            if(pageId === 'my-rankings') fetchMyRankingsBoard();
+            if(pageId === 'history') {
+                initGlobalHistoryListener();
+                initKeyHistoryListener();
+            }
             refreshAllCurrencyDisplays();
             window.scrollTo(0,0);
         };
@@ -3648,6 +3934,9 @@
 
                     await set(newPurchaseRef, newPurchaseData);
 
+                    const userKeyHistRef = push(ref(db, `users/${currentUser.uid}/key_history`));
+                    await set(userKeyHistRef, newPurchaseData);
+
                     if (window.appliedCoupon) {
                         const couponRef = ref(db, `coupons/${window.appliedCoupon.code}/used`);
                         await runTransaction(couponRef, (usedCount) => (usedCount || 0) + checkout.quantity);
@@ -3682,193 +3971,192 @@
 
             if(!amt || amt < 1 || amt > 80000) return showToast("Enter amount between ₹1 and ₹80,000", "error");
             if(!utr || utr.length < 8) return showToast("Enter a valid UTR", "error");
-            if(!phone || phone.length < 10) return showToast("Enter a valid Phone", "error");
+            if(!phone || phone.length < 10) return showToast("Enter valid phone number", "error");
 
             btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Submitting...`;
-            btn.disabled = true;
+            btn.disabled = true; showLoader();
 
             try {
                 const payRef = push(ref(db, 'payments'));
                 await set(payRef, {
-                    uid: currentUser.uid,
-                    email: currentUser.email,
-                    amount: amt,
+                    uid: currentUser.uid, 
+                    email: currentUser.email, 
+                    amount: amt, 
                     utr: utr,
                     phone: phone,
                     method: "Manual UPI / QR",
-                    status: "pending",
+                    status: 'pending', 
                     timestamp: new Date().toISOString()
                 });
-                showToast("Payment Submitted Successfully!");
-                document.getElementById('add-amount').value = '';
-                document.getElementById('add-utr').value = '';
+                
+                document.getElementById('add-amount').value = ''; 
+                document.getElementById('add-utr').value = ''; 
                 document.getElementById('add-phone').value = '';
+                showToast("Deposit request submitted successfully! Admin will approve shortly.");
                 fetchDepositHistory();
-            } catch(e) {
-                showToast("Error submitting payment", "error");
+            } catch (error) { 
+                showToast("Error submitting request", "error"); 
             } finally {
                 btn.innerHTML = `<i class="fas fa-paper-plane"></i> Submit Request`;
-                btn.disabled = false;
+                btn.disabled = false; hideLoader();
             }
         };
 
         function fetchDepositHistory() {
             if(!currentUser) return;
-            onValue(ref(db, 'payments'), (snapshot) => {
+            onValue(ref(db, 'payments'), (snap) => {
                 const container = document.getElementById('deposit-history-list');
                 container.innerHTML = '';
 
-                if (!snapshot.exists()) {
-                    container.innerHTML = `<p style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">No deposits found.</p>`;
+                if(!snap.exists()) {
+                    container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">No deposit history found.</p>`;
                     return;
                 }
 
-                let myDeposits = [];
-                snapshot.forEach(child => {
-                    const data = child.val();
-                    if(data.uid === currentUser.uid) {
-                        myDeposits.push({ id: child.key, ...data });
+                let userDeposits = [];
+                snap.forEach(child => {
+                    const p = child.val();
+                    if(p.uid === currentUser.uid) {
+                        userDeposits.push({ id: child.key, ...p });
                     }
                 });
 
-                if (myDeposits.length === 0) {
-                    container.innerHTML = `<p style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">No deposits found.</p>`;
+                if(userDeposits.length === 0) {
+                    container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">No deposit history found.</p>`;
                     return;
                 }
 
-                myDeposits.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+                userDeposits.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
 
-                myDeposits.forEach(dep => {
-                    const statusClass = dep.status || 'pending';
-                    const dateDisplay = formatFullDate(dep.timestamp);
-                    const methodTag = dep.method ? ` • <span style="color:var(--neon-cyan);">${dep.method}</span>` : '';
-
-                    const div = document.createElement('div');
-                    div.className = 'deposit-item';
-                    div.innerHTML = `
-                        <div>
-                            <div style="font-weight:700; color:white; font-size:15px;">${formatMoney(dep.amount)}</div>
-                            <div style="font-size:11px; color:var(--text-muted);">UTR: ${dep.utr} | ${dateDisplay}${methodTag}</div>
+                userDeposits.forEach(d => {
+                    let sClass = (d.status || 'pending').toLowerCase();
+                    container.innerHTML += `
+                        <div class="deposit-item">
+                            <div>
+                                <div style="font-weight:700; color:white; font-size:15px;">${formatMoney(d.amount || 0)}</div>
+                                <div style="font-size:11px; color:var(--text-muted);">UTR: ${d.utr || 'N/A'} | ${d.method || 'UPI'}</div>
+                                <div style="font-size:10px; color:var(--text-muted);">${formatFullDate(d.timestamp)}</div>
+                            </div>
+                            <span class="dep-status ${sClass}">${d.status || 'pending'}</span>
                         </div>
-                        <span class="dep-status ${statusClass}">${statusClass}</span>
                     `;
-                    container.appendChild(div);
                 });
-            });
-        }
-
-        function initGlobalHistoryListener() {
-            if (!currentUser) return;
-            onValue(ref(db, `purchases/${currentUser.uid}`), (snapshot) => {
-                const container = document.getElementById('history-container');
-                if(!container) return;
-                container.innerHTML = '';
-
-                if (!snapshot.exists()) {
-                    container.innerHTML = `
-                        <div class="empty-state">
-                            <i class="fas fa-key"></i>
-                            <p>No keys purchased yet.</p>
-                        </div>`;
-                } else {
-                    let items = [];
-                    snapshot.forEach(child => {
-                        items.push({ id: child.key, ...child.val() });
-                    });
-                    
-                    items.sort((a,b) => new Date(b.timestamp || b.date || 0) - new Date(a.timestamp || a.date || 0));
-
-                    items.forEach(p => {
-                        const dateStr = formatFullDate(p.timestamp || p.date);
-                        const displayLabel = p.label || 'Premium Access';
-
-                        let purchaseDate = new Date(p.timestamp || p.date);
-                        let expiryDate = new Date(purchaseDate.getTime() + (30 * 24 * 60 * 60 * 1000));
-                        let diffTime = expiryDate - new Date();
-                        let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                        let expiryBadge = diffDays > 0 ? `<span style="color:var(--success); font-size:11px; font-weight:700;"><i class="fas fa-clock"></i> Expires in ${diffDays} Days</span>` : `<span style="color:var(--error); font-size:11px; font-weight:700;"><i class="fas fa-exclamation-triangle"></i> Key Expired / Needs Renewal</span>`;
-
-                        const card = document.createElement('div');
-                        card.className = 'history-card glass';
-                        card.innerHTML = `
-                            <div class="hist-header">
-                                <div class="hist-details">
-                                    <h4>${p.panelName}</h4>
-                                    <p><i class="fas fa-tag"></i> ${displayLabel} | Qty: ${p.quantity || 1} | ${dateStr}</p>
-                                    <div style="margin-top:6px;">${expiryBadge}</div>
-                                </div>
-                                <div class="hist-price">${formatMoney(p.price || 0)}</div>
-                            </div>
-                            
-                            <div class="key-box">
-                                <span class="key-text" id="hist-key-${p.id}" style="white-space: pre-line;">${p.key}</span>
-                                <button class="btn btn-primary" style="padding: 0 14px; height: 36px; width: auto; font-size:11px;" onclick="copyToClipboard('hist-key-${p.id}', 'License Key')"><i class="fas fa-copy"></i> COPY</i></button>
-                            </div>
-                            
-                            <button class="btn-outline" style="width: 100%; border-color: var(--neon-cyan); color: var(--neon-cyan); height: 46px;" onclick="window.open('${p.link || '#'}', '_blank')">
-                                <i class="fas fa-download"></i> ACCESS FILES
-                            </button>
-                        `;
-                        container.appendChild(card);
-                    });
-                }
             });
         }
 
         function fetchProfileStats() {
             if(!currentUser) return;
-            get(ref(db, `purchases/${currentUser.uid}`)).then((snapshot) => {
+            get(ref(db, `purchases/${currentUser.uid}`)).then((snap) => {
                 let count = 0;
-                let totalSpent = 0;
-                
-                if(snapshot.exists()) {
-                    snapshot.forEach(child => {
-                        count++;
-                        totalSpent += parseFloat(child.val().price || 0);
-                    });
+                if(snap.exists()) {
+                    snap.forEach(() => { count++; });
                 }
-                
                 document.getElementById('prof-purchases').innerText = count;
-                document.getElementById('prof-spent').innerText = formatMoney(totalSpent);
             });
         }
-    
-        function initBranding(){
-            onValue(ref(db, 'settings/branding'), (snap)=>{
-                const data = snap.val();
-                const nameLine1 = document.getElementById('site-name-1');
-                const nameLine2 = document.getElementById('site-name-2');
-                const logoEl = document.getElementById('site-logo');
 
-                if(!data) {
-                    nameLine1.innerText = "RESELLER";
-                    nameLine2.innerText = "STORE";
-                    document.title = "FF.PANEL | ENTERPRISE PREMIUM";
+        function buildKeyCardHtml(item, uniqueIdx) {
+            const safeKey = (item.key || item.licenseKey || '').toString();
+            const keyElemId = `hist-key-${uniqueIdx}`;
+            const labelInfo = item.label || item.plan || '';
+            const qtyInfo = item.quantity ? ` | Qty: ${item.quantity}` : '';
+            const dateStr = formatFullDate(item.timestamp || item.date || item.createdAt);
+            const priceVal = parseFloat(item.price || item.amount || 0);
+
+            return `
+                <div class="glass history-card">
+                    <div class="hist-header">
+                        <div class="hist-details">
+                            <h4>${item.panelName || item.productName || 'Panel Key'}</h4>
+                            <p>${labelInfo}${qtyInfo}</p>
+                            <p>${dateStr}</p>
+                        </div>
+                        <div class="hist-price">${formatMoney(priceVal)}</div>
+                    </div>
+                    <div class="key-box">
+                        <span class="key-text" id="${keyElemId}">${safeKey}</span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="copyToClipboard('${keyElemId}', 'Key')" style="height:36px; padding:0 14px; font-size:11px; width:auto;"><i class="fas fa-copy"></i> COPY</button>
+                            ${item.link ? `<a href="${item.link}" target="_blank" class="btn btn-purchase" style="height:36px; padding:0 14px; font-size:11px; width:auto;"><i class="fas fa-download"></i> ACCESS</a>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initGlobalHistoryListener() {
+            if(!currentUser) return;
+            onValue(ref(db, `purchases/${currentUser.uid}`), (snap) => {
+                const container = document.getElementById('history-container');
+                if(!container) return;
+                container.innerHTML = '';
+
+                if(!snap.exists()) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-key"></i><p>No Keys Purchased Yet.</p></div>`;
                     return;
                 }
 
-                (data.name) ? (() => {
-                    let fullText = String(data.name).trim();
-                    let parts = fullText.split(' ');
-                    if(parts.length > 1) {
-                        nameLine1.innerText = parts[0];
-                        nameLine2.innerText = parts.slice(1).join(' ');
-                    } else {
-                        nameLine1.innerText = fullText;
-                        nameLine2.innerText = "";
-                    }
-                    document.title = fullText + " | PREMIUM";
-                })() : null;
+                let purchases = [];
+                snap.forEach(child => {
+                    purchases.push({ id: child.key, ...child.val() });
+                });
 
-                if(data.logo && data.logo.length > 5){
-                    logoEl.src = data.logo;
-                    logoEl.style.display = "inline-block";
-                } else {
-                    logoEl.style.display = "none";
-                }
+                purchases.sort((a,b) => new Date(b.timestamp || b.date || 0) - new Date(a.timestamp || a.date || 0));
+
+                purchases.forEach((p, idx) => {
+                    container.innerHTML += buildKeyCardHtml(p, `my-${idx}`);
+                });
             });
         }
-        initBranding();
+
+        function initKeyHistoryListener() {
+            if(!currentUser) return;
+            const khContainer = document.getElementById('key-history-container');
+            if(!khContainer) return;
+
+            let latestPurchases = [];
+            let latestUserKeys = [];
+
+            const renderCombinedKeyHistory = () => {
+                const mapByKey = new Map();
+                [...latestPurchases, ...latestUserKeys].forEach((entry, i) => {
+                    const dedupeId = entry.id || `${entry.key || ''}_${entry.timestamp || entry.date || i}`;
+                    if(!mapByKey.has(dedupeId)) {
+                        mapByKey.set(dedupeId, entry);
+                    }
+                });
+
+                const merged = Array.from(mapByKey.values()).sort(
+                    (a, b) => new Date(b.timestamp || b.date || b.createdAt || 0) - new Date(a.timestamp || a.date || a.createdAt || 0)
+                );
+
+                khContainer.innerHTML = '';
+                if(merged.length === 0) {
+                    khContainer.innerHTML = `<div class="empty-state"><i class="fas fa-history"></i><p>No Key History Found.</p></div>`;
+                    return;
+                }
+
+                merged.forEach((item, idx) => {
+                    khContainer.innerHTML += buildKeyCardHtml(item, `kh-${idx}`);
+                });
+            };
+
+            onValue(ref(db, `purchases/${currentUser.uid}`), (snap) => {
+                latestPurchases = [];
+                if(snap.exists()) {
+                    snap.forEach(child => latestPurchases.push({ id: child.key, ...child.val() }));
+                }
+                renderCombinedKeyHistory();
+            });
+
+            onValue(ref(db, `users/${currentUser.uid}/key_history`), (snap) => {
+                latestUserKeys = [];
+                if(snap.exists()) {
+                    snap.forEach(child => latestUserKeys.push({ id: child.key, ...child.val() }));
+                }
+                renderCombinedKeyHistory();
+            });
+        }
 </script>
 </body>
 </html>
