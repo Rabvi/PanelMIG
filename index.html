@@ -19,7 +19,6 @@
             --neon-cyan-dim: rgba(0, 240, 255, 0.4);
             --neon-purple: #9d00ff;
             --neon-pro: #ff007f;
-            --neon-ultra-vip: #f59e0b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --error: #f43f5e;
@@ -54,14 +53,6 @@
         body.tier-ultimate-pro .ultimate-only-usd { display: flex !important; }
         body.tier-ultimate-pro .ultimate-only-usd-inline { display: inline-flex !important; }
         .ultimate-only-usd-inline { display: none !important; }
-
-        /* Ultimate Ultra VIP Supreme Seller tier badge styling */
-        .ultra-vip-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: linear-gradient(135deg, var(--neon-ultra-vip), var(--neon-pro));
-            color: #030407; font-weight: 800; padding: 4px 10px; border-radius: 8px;
-            font-size: 11px; text-transform: uppercase;
-        }
         
         .glass {
             background: var(--card-bg);
@@ -102,18 +93,6 @@
         .btn-purchase:hover:not(:disabled) {
             background: linear-gradient(135deg, var(--neon-pro), var(--neon-purple));
             box-shadow: 0 6px 30px rgba(255, 0, 127, 0.6); transform: translateY(-2px);
-        }
-
-        .btn-ultra-vip {
-            background: linear-gradient(135deg, var(--neon-ultra-vip), var(--neon-pro));
-            border: none; color: #030407; font-size: 13px; font-weight: 900;
-            padding: 12px 18px; border-radius: 14px; letter-spacing: 1px;
-            box-shadow: 0 4px 25px rgba(245, 158, 11, 0.45);
-        }
-        .btn-ultra-vip:hover:not(:disabled) {
-            background: linear-gradient(135deg, var(--neon-pro), var(--neon-ultra-vip));
-            color: #ffffff;
-            box-shadow: 0 6px 32px rgba(245, 158, 11, 0.75); transform: translateY(-2px);
         }
 
         .btn-gateway {
@@ -1195,7 +1174,7 @@
         <i class="fas fa-crown" style="font-size: 44px; color: var(--neon-purple); margin-bottom: 14px; filter: drop-shadow(0 0 14px rgba(157,0,255,0.6));"></i>
         <h3 style="color:white; margin-bottom:8px; font-size:22px; font-weight: 800;">Upgrade Your Account Tier</h3>
         <p style="color:var(--text-muted); font-size:13px; margin-bottom:22px;" id="reseller-upgrade-subtitle">
-            Buy Reseller, Pro Reseller, Ultimate Pro Reseller, or Ultimate Ultra VIP Supreme Seller status instantly using your wallet balance.
+            Buy Reseller, Pro Reseller, or Ultimate Pro Reseller status instantly using your wallet balance.
         </p>
         
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px;">
@@ -1220,15 +1199,6 @@
                 <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 12px;" id="ultimate-pro-plan-desc">Your money will never deducted (Min ₹50 balance)</p>
                 <div style="font-size: 24px; font-weight: 800; color: white; margin-bottom: 16px;" id="ultimate-pro-plan-price">₹50</div>
                 <button class="btn btn-purchase" onclick="buyUltimateProReseller()">BUY ULTIMATE PRO</button>
-            </div>
-
-            <!-- NEW 5TH TIER: ULTIMATE ULTRA VIP SUPREME SELLER (₹449 FOR ALL USERS) -->
-            <div id="plan-box-ultimate-ultra-vip" style="background: rgba(3,4,7,0.78); border: 1px solid var(--neon-ultra-vip); border-radius: 16px; padding: 22px; text-align: center; position: relative; box-shadow: 0 0 24px rgba(245, 158, 11, 0.2);">
-                <div style="position: absolute; top: -10px; right: 12px; background: linear-gradient(135deg, var(--neon-ultra-vip), var(--neon-pro)); color: #030407; font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 6px;">SUPREME UNLOCK</div>
-                <h4 id="ultra-vip-card-title" style="color: var(--neon-ultra-vip); font-size: 15px; font-weight: 900; margin-bottom: 6px;">Ultimate Ultra VIP Supreme Seller</h4>
-                <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 12px;" id="ultra-vip-plan-desc">Available for Normal, Reseller, Pro &amp; Ultimate Pro users • Lowest panel pricing</p>
-                <div style="font-size: 24px; font-weight: 900; color: white; margin-bottom: 16px;" id="ultimate-ultra-vip-plan-price">₹449</div>
-                <button class="btn btn-ultra-vip" id="btn-buy-ultra-vip" onclick="buyUltimateUltraVipSupremeSeller()">BUY SUPREME SELLER</button>
             </div>
         </div>
 
@@ -1258,7 +1228,7 @@
         <div id="reseller-already-bought-notice" class="hidden" style="background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success); padding: 22px; border-radius: 14px; text-align: center;">
             <i class="fas fa-check-circle" style="font-size: 38px; color: var(--success); margin-bottom: 12px;"></i>
             <h4 style="color: white; font-size: 16px; font-weight: 700;">You have reached the highest tier!</h4>
-            <p style="color: var(--text-muted); font-size: 12px; margin-top: 6px;">Your account is currently upgraded to <span id="current-active-tier-name" style="color: var(--neon-pro); font-weight: bold;">Ultimate Ultra VIP Supreme Seller</span> tier.</p>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 6px;">Your account is currently upgraded to <span id="current-active-tier-name" style="color: var(--neon-pro); font-weight: bold;">Ultimate Pro Reseller</span> tier. Your money will never deducted.</p>
             
             <div id="pro-timer-banner" class="hidden" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(16,185,129,0.4);">
                 <div style="font-size: 11px; font-weight: 700; color: var(--neon-cyan); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px;">
@@ -1635,11 +1605,10 @@
         }
 
         let currentUser = null;
-        let userData = { balance: 0, isReseller: false, resellerTier: 'Normal', isUltimateProReseller: false, isUltimateUltraVipSeller: false, refCodeNum: 1, totalSpend: 0, affiliateEarnings: 0, proExpiry: null, usdMode: false };
+        let userData = { balance: 0, isReseller: false, resellerTier: 'Normal', isUltimateProReseller: false, refCodeNum: 1, totalSpend: 0, affiliateEarnings: 0, proExpiry: null, usdMode: false };
         let paymentSettings = { upiId: "Not Set", qrImage: null };
         let gatewaySettings = { enabled: true, zapApiKey: "", zapSecret: "", merchantUpi: "" };
         let usdPricingConfig = { ultimateProInr: 50, usdRate: 85, ultimateProMultiplier: 1 };
-        let ultraVipTierConfig = { name: 'Ultimate Ultra VIP Supreme Seller', priceInr: 449, color: '#f59e0b', secondaryColor: '#ff007f' };
         let activeTransferUid = null;
         
         let selectedGameFilter = 'all';
@@ -1693,30 +1662,6 @@
         }
         initBrandingSync();
 
-        function initUltraVipTierSync() {
-            onValue(ref(db, 'settings/ultimate_ultra_vip_tier'), (snap) => {
-                if (snap.exists()) {
-                    const d = snap.val();
-                    ultraVipTierConfig = {
-                        name: d.name || 'Ultimate Ultra VIP Supreme Seller',
-                        priceInr: (d.priceInr !== undefined && !isNaN(parseFloat(d.priceInr))) ? parseFloat(d.priceInr) : 449,
-                        color: d.color || '#f59e0b',
-                        secondaryColor: d.secondaryColor || '#ff007f'
-                    };
-                    document.documentElement.style.setProperty('--neon-ultra-vip', ultraVipTierConfig.color);
-                    const titleEl = document.getElementById('ultra-vip-card-title');
-                    if (titleEl) {
-                        titleEl.innerText = ultraVipTierConfig.name;
-                        titleEl.style.color = ultraVipTierConfig.color;
-                    }
-                    const boxEl = document.getElementById('plan-box-ultimate-ultra-vip');
-                    if (boxEl) boxEl.style.borderColor = ultraVipTierConfig.color;
-                    refreshAllCurrencyDisplays();
-                }
-            });
-        }
-        initUltraVipTierSync();
-
         function isCurrentUserProReseller() {
             const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
             return tier === 'Pro Reseller';
@@ -1727,18 +1672,11 @@
             return tier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller === true;
         }
 
-        function isCurrentUserUltraVipSupreme() {
-            const tier = userData.resellerTier || '';
-            return tier === 'Ultimate Ultra VIP Supreme Seller' || userData.isUltimateUltraVipSeller === true;
-        }
-
         function applyTierUsdBodyClass() {
-            document.body.classList.remove('tier-normal', 'tier-reseller', 'tier-pro-reseller', 'tier-ultimate-pro', 'tier-ultimate-ultra-vip');
+            document.body.classList.remove('tier-normal', 'tier-reseller', 'tier-pro-reseller', 'tier-ultimate-pro');
             const tier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
 
-            if (isCurrentUserUltraVipSupreme()) {
-                document.body.classList.add('tier-ultimate-ultra-vip');
-            } else if (isCurrentUserUltimatePro()) {
+            if (isCurrentUserUltimatePro()) {
                 document.body.classList.add('tier-ultimate-pro');
             } else if (tier === 'Pro Reseller') {
                 document.body.classList.add('tier-pro-reseller');
@@ -1760,11 +1698,6 @@
             const mult = parseFloat(usdPricingConfig.ultimateProMultiplier) || 1;
             const configured = +(baseInr * mult).toFixed(2);
             return Math.max(50, isNaN(configured) ? 50 : configured);
-        }
-
-        function getUltraVipPriceInr() {
-            const p = parseFloat(ultraVipTierConfig.priceInr);
-            return (!isNaN(p) && p > 0) ? p : 449;
         }
 
         function getUsdRateForUser() {
@@ -1884,56 +1817,6 @@
             }
         };
 
-        // --- NEW 5TH TIER PURCHASE: ULTIMATE ULTRA VIP SUPREME SELLER (₹449 FOR ALL USERS) ---
-        window.buyUltimateUltraVipSupremeSeller = async () => {
-            if (!currentUser) return showToast("Please login first!", "error");
-            if (isCurrentUserUltraVipSupreme()) {
-                return showToast(`${ultraVipTierConfig.name} is already active on your account!`, "warning");
-            }
-
-            const costInr = getUltraVipPriceInr();
-            showLoader();
-
-            try {
-                const userRef = ref(db, `users/${currentUser.uid}`);
-                const userSnap = await get(userRef);
-                const currentBal = userSnap.exists() ? (parseFloat(userSnap.val().balance) || 0) : 0;
-                const currentSpend = userSnap.exists() ? (parseFloat(userSnap.val().totalSpend) || 0) : 0;
-
-                if (currentBal < costInr) {
-                    hideLoader();
-                    return showToast(`Insufficient balance! You need ₹${costInr} to unlock ${ultraVipTierConfig.name}.`, "error");
-                }
-
-                const expiryDate = new Date();
-                expiryDate.setMonth(expiryDate.getMonth() + 6);
-
-                await update(userRef, {
-                    balance: currentBal - costInr,
-                    totalSpend: currentSpend + costInr,
-                    resellerTier: 'Ultimate Ultra VIP Supreme Seller',
-                    isReseller: true,
-                    isUltimateUltraVipSeller: true,
-                    ultraVipUnlockedAt: new Date().toISOString(),
-                    proExpiry: expiryDate.toISOString()
-                });
-
-                await set(push(ref(db, `notifications/${currentUser.uid}`)), {
-                    title: `${ultraVipTierConfig.name} Unlocked!`,
-                    message: `Unlocked ${ultraVipTierConfig.name} for ₹${costInr}. Lowest panel pricing is now active.`,
-                    read: false,
-                    timestamp: new Date().toISOString()
-                });
-
-                showToast(`Congratulations! ${ultraVipTierConfig.name} unlocked for ₹${costInr}!`, "success");
-            } catch (e) {
-                console.error("Ultra VIP unlock error:", e);
-                showToast("Error unlocking Supreme Seller: " + e.message, "error");
-            } finally {
-                hideLoader();
-            }
-        };
-
         function initAdminUsdSync() {
             onValue(ref(db, 'settings/usd_pricing'), (snap) => {
                 if (snap.exists()) {
@@ -2009,7 +1892,6 @@
             }
 
             const minReq = getRequiredMinBalanceForConvert();
-            const ultraVipPrice = getUltraVipPriceInr();
             const proMinNote = document.getElementById('pro-min-balance-note');
             const proConvertDesc = document.getElementById('pro-convert-desc');
             const ultPlanDesc = document.getElementById('ultimate-pro-plan-desc');
@@ -2020,12 +1902,10 @@
             const resellerPlanPrice = document.getElementById('reseller-plan-price');
             const proPlanPrice = document.getElementById('pro-reseller-plan-price');
             const ultPlanPrice = document.getElementById('ultimate-pro-plan-price');
-            const ultraVipPlanPrice = document.getElementById('ultimate-ultra-vip-plan-price');
 
             if (resellerPlanPrice) resellerPlanPrice.innerText = "₹195";
             if (proPlanPrice) proPlanPrice.innerText = "₹325";
             if (ultPlanPrice) ultPlanPrice.innerText = `₹${minReq.toFixed(0)}`;
-            if (ultraVipPlanPrice) ultraVipPlanPrice.innerText = `₹${ultraVipPrice.toFixed(0)}`;
 
             const checkinRange = document.getElementById('checkin-range-text');
             if (checkinRange) {
@@ -3063,7 +2943,6 @@
                         isReseller: false, 
                         resellerTier: 'Normal',
                         isUltimateProReseller: false,
-                        isUltimateUltraVipSeller: false,
                         totalSpend: 0,
                         affiliateEarnings: 0,
                         refCodeNum: assignedRefNum,
@@ -3142,7 +3021,6 @@
                     isReseller: false, 
                     resellerTier: 'Normal',
                     isUltimateProReseller: false,
-                    isUltimateUltraVipSeller: false,
                     totalSpend: 0,
                     affiliateEarnings: 0,
                     refCodeNum: assignedRefNum,
@@ -3243,7 +3121,6 @@
                     const userTier = userData.resellerTier || (userData.isReseller ? 'Silver' : 'Normal');
                     const isPro = userTier === 'Pro Reseller';
                     const isUltPro = userTier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller === true;
-                    const isUltraVip = userTier === 'Ultimate Ultra VIP Supreme Seller' || userData.isUltimateUltraVipSeller === true;
 
                     if (isUltPro) {
                         if (typeof userData.usdMode === 'boolean') {
@@ -3255,13 +3132,12 @@
                         localStorage.setItem('ff_ultimate_usd_mode', 'false');
                     }
 
-                    if ((isPro || isUltPro || isUltraVip) && userData.proExpiry) {
+                    if ((isPro || isUltPro) && userData.proExpiry) {
                         if (new Date().getTime() > new Date(userData.proExpiry).getTime()) {
                             await update(ref(db, `users/${currentUser.uid}`), {
                                 resellerTier: 'Silver',
                                 isReseller: true,
                                 isUltimateProReseller: false,
-                                isUltimateUltraVipSeller: false,
                                 proExpiry: null
                             });
                             showToast("Your Pro/Ultimate validity has expired. Downgraded to Reseller.", "warning");
@@ -3281,41 +3157,29 @@
                     const boxReseller = document.getElementById('plan-box-reseller');
                     const boxProReseller = document.getElementById('plan-box-pro-reseller');
                     const boxUltPro = document.getElementById('plan-box-ultimate-pro');
-                    const boxUltraVip = document.getElementById('plan-box-ultimate-ultra-vip');
                     const alreadyNotice = document.getElementById('reseller-already-bought-notice');
                     const activeTierNameSpan = document.getElementById('current-active-tier-name');
 
-                    if (isUltraVip) {
+                    if (isUltPro) {
                         if(boxReseller) boxReseller.classList.add('hidden');
                         if(boxProReseller) boxProReseller.classList.add('hidden');
                         if(boxUltPro) boxUltPro.classList.add('hidden');
-                        if(boxUltraVip) boxUltraVip.classList.add('hidden');
-                        if(alreadyNotice) alreadyNotice.classList.remove('hidden');
-                        if(activeTierNameSpan) activeTierNameSpan.innerText = ultraVipTierConfig.name;
-                    } else if (isUltPro) {
-                        if(boxReseller) boxReseller.classList.add('hidden');
-                        if(boxProReseller) boxProReseller.classList.add('hidden');
-                        if(boxUltPro) boxUltPro.classList.add('hidden');
-                        if(boxUltraVip) boxUltraVip.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.remove('hidden');
                         if(activeTierNameSpan) activeTierNameSpan.innerText = 'Ultimate Pro Reseller';
                     } else if (isPro) {
                         if(boxReseller) boxReseller.classList.add('hidden');
                         if(boxProReseller) boxProReseller.classList.add('hidden');
                         if(boxUltPro) boxUltPro.classList.remove('hidden');
-                        if(boxUltraVip) boxUltraVip.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     } else if (userTier === 'Silver' || userData.isReseller === true) {
                         if(boxReseller) boxReseller.classList.add('hidden');
                         if(boxProReseller) boxProReseller.classList.remove('hidden');
                         if(boxUltPro) boxUltPro.classList.remove('hidden');
-                        if(boxUltraVip) boxUltraVip.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     } else {
                         if(boxReseller) boxReseller.classList.remove('hidden');
                         if(boxProReseller) boxProReseller.classList.remove('hidden');
                         if(boxUltPro) boxUltPro.classList.remove('hidden');
-                        if(boxUltraVip) boxUltraVip.classList.remove('hidden');
                         if(alreadyNotice) alreadyNotice.classList.add('hidden');
                     }
 
@@ -3428,11 +3292,10 @@
                     totalSpend: currentSpend + costInr,
                     resellerTier: tierName,
                     isReseller: true,
-                    isUltimateProReseller: tierName === 'Ultimate Pro Reseller',
-                    isUltimateUltraVipSeller: tierName === 'Ultimate Ultra VIP Supreme Seller'
+                    isUltimateProReseller: tierName === 'Ultimate Pro Reseller'
                 };
 
-                if (tierName === 'Pro Reseller' || tierName === 'Ultimate Pro Reseller' || tierName === 'Ultimate Ultra VIP Supreme Seller') {
+                if (tierName === 'Pro Reseller' || tierName === 'Ultimate Pro Reseller') {
                     let expiryDate = new Date();
                     expiryDate.setMonth(expiryDate.getMonth() + 6);
                     updateObj.proExpiry = expiryDate.toISOString();
@@ -3481,8 +3344,8 @@
                     const uTier = u.resellerTier || 'Normal';
                     let actionHtml = '';
 
-                    if (myRole === 'Pro Reseller' || myRole === 'Ultimate Pro Reseller' || myRole === 'Ultimate Ultra VIP Supreme Seller') {
-                        let isPro = uTier === 'Pro Reseller' || uTier === 'Ultimate Pro Reseller' || uTier === 'Ultimate Ultra VIP Supreme Seller';
+                    if (myRole === 'Pro Reseller' || myRole === 'Ultimate Pro Reseller') {
+                        let isPro = uTier === 'Pro Reseller' || uTier === 'Ultimate Pro Reseller';
                         actionHtml = `
                             <button class="btn btn-purchase" style="height:36px; padding:0 12px; font-size:11px;" onclick="proResellerAssign('${u.uid}', '${isPro ? 'Normal' : 'Pro Reseller'}')">
                                 ${isPro ? 'Make Normal' : 'Make Pro Reseller'}
@@ -3543,7 +3406,6 @@
                         resellerTier: 'Normal',
                         isReseller: false,
                         isUltimateProReseller: false,
-                        isUltimateUltraVipSeller: false,
                         proExpiry: null
                     });
                     showToast("User changed to Normal successfully!");
@@ -3558,7 +3420,7 @@
         window.toggleUserResellerRole = async (targetUid, newStatus) => {
             showLoader();
             try {
-                await update(ref(db, `users/${targetUid}`), { isReseller: newStatus, resellerTier: newStatus ? 'Silver' : 'Normal', isUltimateProReseller: false, isUltimateUltraVipSeller: false, proExpiry: null });
+                await update(ref(db, `users/${targetUid}`), { isReseller: newStatus, resellerTier: newStatus ? 'Silver' : 'Normal', isUltimateProReseller: false, proExpiry: null });
                 showToast(newStatus ? "Granted Reseller Status (Silver)!" : "Changed Status to Normal User!");
             } catch (e) {
                 showToast("Error updating role", "error");
@@ -3758,9 +3620,7 @@
                             
                             let activePrice = planData.price;
                             let userTier = userData.resellerTier || 'Normal';
-                            if (userTier === 'Ultimate Ultra VIP Supreme Seller' || userData.isUltimateUltraVipSeller) {
-                                activePrice = planData.ultimateUltraVipPrice !== undefined ? planData.ultimateUltraVipPrice : (planData.ultimateProPrice !== undefined ? planData.ultimateProPrice : (planData.proResellerPrice !== undefined ? planData.proResellerPrice : (planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price)));
-                            } else if (userTier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller) {
+                            if (userTier === 'Ultimate Pro Reseller' || userData.isUltimateProReseller) {
                                 activePrice = planData.ultimateProPrice !== undefined ? planData.ultimateProPrice : (planData.proResellerPrice !== undefined ? planData.proResellerPrice : (planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price));
                             } else if (userTier === 'Pro Reseller') {
                                 activePrice = planData.proResellerPrice !== undefined ? planData.proResellerPrice : (planData.resellerPrice !== undefined ? planData.resellerPrice : planData.price);
@@ -3888,290 +3748,296 @@
             document.getElementById('chk-orig-price').innerText = formatMoney(totalPriceInr);
             document.getElementById('chk-final-price').innerText = formatMoney(totalPriceInr);
             
+            document.getElementById('chk-coupon-input').value = '';
             document.getElementById('chk-strike-price').classList.add('hidden');
             document.getElementById('chk-discount-badge').classList.add('hidden');
-            document.getElementById('chk-coupon-input').value = '';
-
+            
             openModal('modal-checkout');
         };
 
         window.applyCouponUI = async () => {
-            const codeInput = document.getElementById('chk-coupon-input');
-            const code = codeInput.value.trim().toUpperCase();
-            if(!code) return showToast("Enter a coupon code", "error");
+            let code = document.getElementById('chk-coupon-input').value.trim().toUpperCase();
+            if(!code) return showToast('Enter a coupon code', 'warning');
 
-            showLoader();
-            try {
-                const snap = await get(ref(db, `coupons/${code}`));
-                if (!snap.exists()) {
-                    hideLoader();
-                    return showToast("Invalid promo code!", "error");
-                }
-                const couponData = snap.val();
-                if(couponData.status !== true && couponData.status !== "true") {
-                    hideLoader();
-                    return showToast("Coupon is inactive or expired!", "error");
-                }
+            let priceInr = window.currentCheckout.originalPriceInr !== undefined ? window.currentCheckout.originalPriceInr : window.currentCheckout.originalPrice;
+            const snap = await get(ref(db, `coupons/${code}`));
 
-                let discountPercent = parseFloat(couponData.discount) || 0;
-                let basePrice = window.currentCheckout.originalPriceInr;
-                let discountAmount = (basePrice * discountPercent) / 100;
-                let discountedPrice = Math.max(0, basePrice - discountAmount);
+            if (!snap.exists()) return showToast("Invalid Coupon", "error");
+            const coupon = snap.val();
+            if (!coupon.status) return showToast("Coupon Disabled", "error");
+            if (coupon.maxUse && coupon.used >= coupon.maxUse) return showToast("Coupon Expired", "error");
 
-                window.currentCheckout.finalPriceInr = discountedPrice;
-                window.currentCheckout.finalPrice = discountedPrice;
-                window.appliedCoupon = code;
+            let discountAmount = (priceInr * coupon.discount) / 100;
+            let finalPriceInr = priceInr - discountAmount;
 
-                document.getElementById('chk-strike-price').innerText = formatMoney(basePrice);
-                document.getElementById('chk-strike-price').classList.remove('hidden');
-                document.getElementById('chk-final-price').innerText = formatMoney(discountedPrice);
-                
-                const badge = document.getElementById('chk-discount-badge');
-                badge.innerText = `${discountPercent}% OFF`;
-                badge.classList.remove('hidden');
+            window.appliedCoupon = coupon;
+            window.currentCheckout.finalPrice = finalPriceInr;
+            window.currentCheckout.finalPriceInr = finalPriceInr;
 
-                showToast(`Coupon "${code}" applied! (${discountPercent}% Off)`, "success");
-            } catch(e) {
-                showToast("Error verifying coupon", "error");
-            } finally {
-                hideLoader();
-            }
+            document.getElementById('chk-final-price').innerText = formatMoney(finalPriceInr);
+            let strikeEl = document.getElementById('chk-strike-price');
+            strikeEl.innerText = formatMoney(priceInr);
+            strikeEl.classList.remove('hidden');
+
+            let badgeEl = document.getElementById('chk-discount-badge');
+            badgeEl.innerText = coupon.discount + '% OFF';
+            badgeEl.classList.remove('hidden');
+
+            showToast("Coupon applied successfully!", "success");
         };
 
         window.executePurchase = async () => {
-            const data = window.currentCheckout;
-            const totalCost = data.finalPriceInr;
-            const qty = data.quantity;
-            const panelId = data.panelId;
-            const planKey = data.planKey;
+            const checkout = window.currentCheckout;
+            const priceToPay = checkout.finalPriceInr !== undefined ? checkout.finalPriceInr : checkout.finalPrice;
+            const btn = document.getElementById('btn-confirm-pay');
 
-            closeModal('modal-checkout');
-            if(userData.balance < totalCost) return showToast("Insufficient wallet balance!", "error");
+            if(userData.balance < priceToPay) {
+                return showToast(`Insufficient balance in wallet.`, "error");
+            }
 
-            showSecurityValidation("Validating transaction & generating license keys...", async () => {
-                showLoader();
-                try {
-                    let generatedKeys = [];
+            showLoader();
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
 
-                    const keysRef = ref(db, `panels/${panelId}/plans/${planKey}/keys`);
-                    const keysSnap = await get(keysRef);
-                    
-                    let stockArray = [];
-                    if (keysSnap.exists()) {
-                        let rawData = keysSnap.val();
-                        if (Array.isArray(rawData)) {
-                            stockArray = rawData.filter(k => k);
-                        } else if (typeof rawData === 'object') {
-                            stockArray = Object.values(rawData);
+            try {
+                let purchasedKeys = [];
+
+                const apiConfigSnap = await get(ref(db, `panels/${checkout.panelId}/api_config`));
+                if(apiConfigSnap.exists() && apiConfigSnap.val().apiKey && apiConfigSnap.val().url && checkout.productPid) {
+                    const apiCfg = apiConfigSnap.val();
+                    try {
+                        let targetUrl = String(apiCfg.url).trim();
+                        if (targetUrl.startsWith('http://')) {
+                            targetUrl = targetUrl.replace('http://', 'https://');
                         }
-                    }
 
-                    if (stockArray.length < qty) {
+                        const formData = new URLSearchParams();
+                        formData.append('api_key', apiCfg.apiKey);
+                        formData.append('action', 'buy');
+                        formData.append('product_id', checkout.productPid);
+                        formData.append('duration', checkout.label);
+                        formData.append('quantity', checkout.quantity);
+
+                        let apiResp;
+                        try {
+                            apiResp = await fetch(targetUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                    'x-master-key': apiCfg.masterKey || ''
+                                },
+                                body: formData.toString()
+                            });
+                        } catch (corsErr) {
+                            console.warn("Direct fetch failed, trying via CORS proxy...", corsErr);
+                            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+                            apiResp = await fetch(proxyUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                    'x-master-key': apiCfg.masterKey || ''
+                                },
+                                body: formData.toString()
+                            });
+                        }
+
+                        const rawText = await apiResp.text();
+                        let apiResult;
+                        try {
+                            apiResult = JSON.parse(rawText);
+                        } catch (jsonErr) {
+                            console.error("Supplier Non-JSON Response:", rawText);
+                            throw new Error("Supplier API gave invalid JSON format response.");
+                        }
+
+                        if(apiResult && (apiResult.status === true || apiResult.success === true || apiResult.keys || apiResult.key)) {
+                            if(Array.isArray(apiResult.keys)) {
+                                purchasedKeys = apiResult.keys;
+                            } else if(apiResult.key) {
+                                purchasedKeys = [apiResult.key];
+                            }
+                        } else {
+                            throw new Error(apiResult.message || "Supplier API purchase failed");
+                        }
+                    } catch (apiErr) {
+                        console.error("External API Buy Error:", apiErr);
                         hideLoader();
-                        return showToast(`Out of stock! Only ${stockArray.length} keys available.`, "error");
+                        btn.disabled = false;
+                        btn.innerHTML = `PAY VIA WALLET`;
+                        return showToast(apiErr.message || "Failed to fetch key from supplier API!", "error");
+                    }
+                } else {
+                    const stockRef = ref(db, `stocks/${checkout.panelId}/${checkout.planKey}`);
+                    const stockSnap = await get(stockRef);
+                    if(!stockSnap.exists()) {
+                        hideLoader();
+                        btn.disabled = false;
+                        btn.innerHTML = `PAY VIA WALLET`;
+                        return showToast("Stock currently out of stock for this plan!", "error");
                     }
 
-                    const userRef = ref(db, `users/${currentUser.uid}/balance`);
-                    const txResult = await runTransaction(userRef, (currentBal) => {
-                        if((currentBal || 0) >= totalCost) return currentBal - totalCost;
-                        return;
+                    let availableKeys = [];
+                    stockSnap.forEach(child => {
+                        const sData = child.val();
+                        if(sData.status === 'available') {
+                            availableKeys.push({ id: child.key, ...sData });
+                        }
                     });
 
-                    if(!txResult.committed) {
+                    if(availableKeys.length < checkout.quantity) {
                         hideLoader();
-                        return showToast("Insufficient balance or transaction failed!", "error");
+                        btn.disabled = false;
+                        btn.innerHTML = `PAY VIA WALLET`;
+                        return showToast(`Not enough stock available! Only ${availableKeys.length} left.`, "error");
                     }
 
-                    const spentRef = ref(db, `users/${currentUser.uid}/totalSpend`);
-                    await runTransaction(spentRef, (cur) => (cur || 0) + totalCost);
+                    for(let i = 0; i < checkout.quantity; i++) {
+                        let selectedStock = availableKeys[i];
+                        purchasedKeys.push(selectedStock.key);
+                        await update(ref(db, `stocks/${checkout.panelId}/${checkout.planKey}/${selectedStock.id}`), { status: 'sold', soldTo: currentUser.email });
+                    }
+                }
 
-                    for(let i = 0; i < qty; i++) {
-                        generatedKeys.push(stockArray.shift());
+                const userRef = ref(db, `users/${currentUser.uid}`);
+                const userSnap = await get(userRef);
+                let currentTotalSpend = userSnap.exists() ? (parseFloat(userSnap.val().totalSpend) || 0) : 0;
+                let currentBal = userSnap.exists() ? (parseFloat(userSnap.val().balance) || 0) : 0;
+
+                if (currentBal >= priceToPay) {
+                    const newSpend = currentTotalSpend + priceToPay;
+                    const newBal = currentBal - priceToPay;
+
+                    await update(userRef, {
+                        balance: newBal,
+                        totalSpend: newSpend
+                    });
+
+                    const nowISO = new Date().toISOString();
+                    const userPurchasesRef = ref(db, `purchases/${currentUser.uid}`);
+                    const newPurchaseRef = push(userPurchasesRef);
+                    
+                    const primaryKey = purchasedKeys.join('\n');
+
+                    const newPurchaseData = {
+                        id: newPurchaseRef.key,
+                        panelId: checkout.panelId,
+                        panelName: checkout.panelName,
+                        plan: checkout.planKey,
+                        label: checkout.label,
+                        quantity: checkout.quantity,
+                        price: priceToPay,
+                        key: primaryKey,
+                        link: checkout.link || "",
+                        timestamp: nowISO,
+                        date: nowISO
+                    };
+
+                    await set(newPurchaseRef, newPurchaseData);
+
+                    const userKeyHistRef = push(ref(db, `users/${currentUser.uid}/key_history`));
+                    await set(userKeyHistRef, newPurchaseData);
+
+                    if (window.appliedCoupon) {
+                        const couponRef = ref(db, `coupons/${window.appliedCoupon.code}/used`);
+                        await runTransaction(couponRef, (usedCount) => (usedCount || 0) + checkout.quantity);
                     }
                     
-                    await set(keysRef, stockArray);
-
-                    const combinedKeysString = generatedKeys.join(', ');
-
-                    const orderRecord = {
-                        panelId: data.panelId,
-                        panelName: data.panelName,
-                        planLabel: data.label,
-                        quantity: qty,
-                        price: totalCost,
-                        couponApplied: window.appliedCoupon || "None",
-                        key: combinedKeysString,
-                        keysList: generatedKeys,
-                        link: data.link || '',
-                        uid: currentUser.uid,
-                        email: currentUser.email,
-                        timestamp: new Date().toISOString()
-                    };
-
-                    const newOrderRef = push(ref(db, `orders/${currentUser.uid}`));
-                    await set(newOrderRef, orderRecord);
-
-                    const globalOrderRef = push(ref(db, `orders_history`));
-                    await set(globalOrderRef, orderRecord);
-
-                    const keyHistoryRef = push(ref(db, `key_history/${currentUser.uid}`));
-                    await set(keyHistoryRef, orderRecord);
-
-                    document.getElementById('modal-key-display').innerText = combinedKeysString;
+                    closeModal('modal-checkout');
+                    document.getElementById('modal-key-display').innerText = primaryKey;
+                    
                     const accessBtn = document.getElementById('modal-btn-access');
-                    accessBtn.onclick = () => {
-                        if(data.link && data.link.trim() !== '') window.open(data.link, '_blank');
-                        else showToast("Access URL not configured", "warning");
-                    };
+                    accessBtn.onclick = () => window.open(checkout.link || "https://t.me/", '_blank');
+                    
                     openModal('modal-success');
-                    showToast("Purchase successful!");
-
-                } catch (e) {
-                    console.error(e);
-                    showToast("Error executing purchase", "error");
-                } finally {
-                    hideLoader();
+                } else {
+                    showToast("Wallet Transaction failed. Insufficient funds.", "error");
                 }
-            });
+            } catch (error) {
+                console.error("Purchase error:", error);
+                showToast("System Error: " + error.message, "error");
+            } finally {
+                hideLoader();
+                btn.disabled = false;
+                btn.innerHTML = `PAY VIA WALLET`;
+            }
         };
 
         document.getElementById('btn-submit-payment').onclick = async () => {
-            let amount = parseFloat(document.getElementById('add-amount').value);
+            let rawAmt = parseFloat(document.getElementById('add-amount').value);
+            const amt = (isUsdMode && isCurrentUserUltimatePro()) ? +(rawAmt * getUsdRateForUser()).toFixed(2) : rawAmt;
             const utr = document.getElementById('add-utr').value.trim();
             const phone = document.getElementById('add-phone').value.trim();
+            const btn = document.getElementById('btn-submit-payment');
 
-            if (isUsdMode && isCurrentUserUltimatePro()) {
-                amount = +(amount * getUsdRateForUser()).toFixed(2);
-            }
+            if(!amt || amt < 1 || amt > 80000) return showToast("Enter amount between ₹1 and ₹80,000", "error");
+            if(!utr || utr.length < 8) return showToast("Enter a valid UTR", "error");
+            if(!phone || phone.length < 10) return showToast("Enter valid phone number", "error");
 
-            if(!amount || amount <= 0 || !utr) return showToast("Enter valid amount and UTR", "error");
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Submitting...`;
+            btn.disabled = true; showLoader();
 
-            showLoader();
             try {
                 const payRef = push(ref(db, 'payments'));
                 await set(payRef, {
-                    uid: currentUser.uid, email: currentUser.email, amount: amount, utr: utr, phone: phone,
+                    uid: currentUser.uid, 
+                    email: currentUser.email, 
+                    amount: amt, 
+                    utr: utr,
+                    phone: phone,
                     method: "Manual UPI / QR",
-                    status: "pending", timestamp: new Date().toISOString()
+                    status: 'pending', 
+                    timestamp: new Date().toISOString()
                 });
                 
-                showToast("Payment request submitted!");
-                document.getElementById('add-amount').value = '';
-                document.getElementById('add-utr').value = '';
+                document.getElementById('add-amount').value = ''; 
+                document.getElementById('add-utr').value = ''; 
                 document.getElementById('add-phone').value = '';
-            } catch (e) { showToast("Error submitting request", "error"); } finally { hideLoader(); }
+                showToast("Deposit request submitted successfully! Admin will approve shortly.");
+                fetchDepositHistory();
+            } catch (error) { 
+                showToast("Error submitting request", "error"); 
+            } finally {
+                btn.innerHTML = `<i class="fas fa-paper-plane"></i> Submit Request`;
+                btn.disabled = false; hideLoader();
+            }
         };
 
         function fetchDepositHistory() {
-            onValue(ref(db, 'payments'), (snapshot) => {
+            if(!currentUser) return;
+            onValue(ref(db, 'payments'), (snap) => {
                 const container = document.getElementById('deposit-history-list');
                 container.innerHTML = '';
-                if (!snapshot.exists()) {
-                    container.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">No deposit history found.</p>`;
+
+                if(!snap.exists()) {
+                    container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">No deposit history found.</p>`;
                     return;
                 }
 
-                let userDeps = [];
-                snapshot.forEach(child => {
+                let userDeposits = [];
+                snap.forEach(child => {
                     const p = child.val();
-                    if (p.uid === currentUser.uid) {
-                        userDeps.push({ id: child.key, ...p });
+                    if(p.uid === currentUser.uid) {
+                        userDeposits.push({ id: child.key, ...p });
                     }
                 });
 
-                userDeps.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
-
-                if (userDeps.length === 0) {
-                    container.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">No deposit history found.</p>`;
+                if(userDeposits.length === 0) {
+                    container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">No deposit history found.</p>`;
                     return;
                 }
 
-                userDeps.forEach(d => {
-                    const statusClass = (d.status || 'pending').toLowerCase();
+                userDeposits.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+
+                userDeposits.forEach(d => {
+                    let sClass = (d.status || 'pending').toLowerCase();
                     container.innerHTML += `
                         <div class="deposit-item">
                             <div>
-                                <div style="font-weight:700; color:white; font-size:15px;">${formatMoney(d.amount)}</div>
-                                <div style="font-size:11px; color:var(--text-muted);">UTR: ${d.utr} | ${d.method || 'UPI'} | ${formatFullDate(d.timestamp)}</div>
+                                <div style="font-weight:700; color:white; font-size:15px;">${formatMoney(d.amount || 0)}</div>
+                                <div style="font-size:11px; color:var(--text-muted);">UTR: ${d.utr || 'N/A'} | ${d.method || 'UPI'}</div>
+                                <div style="font-size:10px; color:var(--text-muted);">${formatFullDate(d.timestamp)}</div>
                             </div>
-                            <span class="dep-status ${statusClass}">${d.status}</span>
-                        </div>
-                    `;
-                });
-            });
-        }
-
-        function initGlobalHistoryListener() {
-            onValue(ref(db, `orders/${currentUser.uid}`), (snapshot) => {
-                const container = document.getElementById('history-container');
-                container.innerHTML = '';
-
-                if (!snapshot.exists()) {
-                    container.innerHTML = `<div class="empty-state"><i class="fas fa-key"></i><p>No active keys found.</p></div>`;
-                    return;
-                }
-
-                let ordersList = [];
-                snapshot.forEach(child => {
-                    ordersList.push({ id: child.key, ...child.val() });
-                });
-
-                ordersList.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
-
-                ordersList.forEach(o => {
-                    const keyId = 'key-' + o.id;
-                    container.innerHTML += `
-                        <div class="glass history-card">
-                            <div class="hist-header">
-                                <div class="hist-details">
-                                    <h4>${o.panelName} (${o.planLabel})</h4>
-                                    <p>Qty: ${o.quantity || 1} | Purchased: ${formatFullDate(o.timestamp)}</p>
-                                </div>
-                                <div class="hist-price">${formatMoney(o.price)}</div>
-                            </div>
-                            <div class="key-box">
-                                <span class="key-text" id="${keyId}">${o.key}</span>
-                                <div style="display:flex; gap:8px;">
-                                    <button class="btn btn-primary" onclick="copyToClipboard('${keyId}', 'License Key')" style="height:36px; width:auto; padding:0 14px; font-size:11px;"><i class="fas fa-copy"></i> Copy</button>
-                                    ${o.link ? `<button class="btn btn-purchase" onclick="window.open('${o.link}', '_blank')" style="height:36px; width:auto; padding:0 14px; font-size:11px;"><i class="fas fa-download"></i> Tool</button>` : ''}
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-            });
-        }
-
-        function initKeyHistoryListener() {
-            onValue(ref(db, `key_history/${currentUser.uid}`), (snapshot) => {
-                const container = document.getElementById('key-history-container');
-                if (!container) return;
-                container.innerHTML = '';
-
-                if (!snapshot.exists()) {
-                    container.innerHTML = `<div class="empty-state"><i class="fas fa-history"></i><p>No key history logs found.</p></div>`;
-                    return;
-                }
-
-                let logs = [];
-                snapshot.forEach(child => logs.push({ id: child.key, ...child.val() }));
-                logs.sort((a,b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
-
-                logs.forEach(o => {
-                    const keyId = 'kh-' + o.id;
-                    container.innerHTML += `
-                        <div class="glass history-card" style="border-left-color: var(--neon-cyan);">
-                            <div class="hist-header">
-                                <div class="hist-details">
-                                    <h4>${o.panelName} (${o.planLabel})</h4>
-                                    <p>Qty: ${o.quantity || 1} | Coupon: ${o.couponApplied || 'None'} | ${formatFullDate(o.timestamp)}</p>
-                                </div>
-                                <div class="hist-price">${formatMoney(o.price)}</div>
-                            </div>
-                            <div class="key-box">
-                                <span class="key-text" id="${keyId}">${o.key}</span>
-                                <button class="btn btn-primary" onclick="copyToClipboard('${keyId}', 'License Key')" style="height:36px; width:auto; padding:0 14px; font-size:11px;"><i class="fas fa-copy"></i> Copy</button>
-                            </div>
+                            <span class="dep-status ${sClass}">${d.status || 'pending'}</span>
                         </div>
                     `;
                 });
@@ -4179,14 +4045,116 @@
         }
 
         function fetchProfileStats() {
-            onValue(ref(db, `orders/${currentUser.uid}`), (snapshot) => {
+            if(!currentUser) return;
+            get(ref(db, `purchases/${currentUser.uid}`)).then((snap) => {
                 let count = 0;
-                if (snapshot.exists()) {
-                    snapshot.forEach(child => {
-                        count += (child.val().quantity || 1);
-                    });
+                if(snap.exists()) {
+                    snap.forEach(() => { count++; });
                 }
                 document.getElementById('prof-purchases').innerText = count;
+            });
+        }
+
+        function buildKeyCardHtml(item, uniqueIdx) {
+            const safeKey = (item.key || item.licenseKey || '').toString();
+            const keyElemId = `hist-key-${uniqueIdx}`;
+            const labelInfo = item.label || item.plan || '';
+            const qtyInfo = item.quantity ? ` | Qty: ${item.quantity}` : '';
+            const dateStr = formatFullDate(item.timestamp || item.date || item.createdAt);
+            const priceVal = parseFloat(item.price || item.amount || 0);
+
+            return `
+                <div class="glass history-card">
+                    <div class="hist-header">
+                        <div class="hist-details">
+                            <h4>${item.panelName || item.productName || 'Panel Key'}</h4>
+                            <p>${labelInfo}${qtyInfo}</p>
+                            <p>${dateStr}</p>
+                        </div>
+                        <div class="hist-price">${formatMoney(priceVal)}</div>
+                    </div>
+                    <div class="key-box">
+                        <span class="key-text" id="${keyElemId}">${safeKey}</span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="copyToClipboard('${keyElemId}', 'Key')" style="height:36px; padding:0 14px; font-size:11px; width:auto;"><i class="fas fa-copy"></i> COPY</button>
+                            ${item.link ? `<a href="${item.link}" target="_blank" class="btn btn-purchase" style="height:36px; padding:0 14px; font-size:11px; width:auto;"><i class="fas fa-download"></i> ACCESS</a>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initGlobalHistoryListener() {
+            if(!currentUser) return;
+            onValue(ref(db, `purchases/${currentUser.uid}`), (snap) => {
+                const container = document.getElementById('history-container');
+                if(!container) return;
+                container.innerHTML = '';
+
+                if(!snap.exists()) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-key"></i><p>No Keys Purchased Yet.</p></div>`;
+                    return;
+                }
+
+                let purchases = [];
+                snap.forEach(child => {
+                    purchases.push({ id: child.key, ...child.val() });
+                });
+
+                purchases.sort((a,b) => new Date(b.timestamp || b.date || 0) - new Date(a.timestamp || a.date || 0));
+
+                purchases.forEach((p, idx) => {
+                    container.innerHTML += buildKeyCardHtml(p, `my-${idx}`);
+                });
+            });
+        }
+
+        function initKeyHistoryListener() {
+            if(!currentUser) return;
+            const khContainer = document.getElementById('key-history-container');
+            if(!khContainer) return;
+
+            let latestPurchases = [];
+            let latestUserKeys = [];
+
+            const renderCombinedKeyHistory = () => {
+                const mapByKey = new Map();
+                [...latestPurchases, ...latestUserKeys].forEach((entry, i) => {
+                    const dedupeId = entry.id || `${entry.key || ''}_${entry.timestamp || entry.date || i}`;
+                    if(!mapByKey.has(dedupeId)) {
+                        mapByKey.set(dedupeId, entry);
+                    }
+                });
+
+                const merged = Array.from(mapByKey.values()).sort(
+                    (a, b) => new Date(b.timestamp || b.date || b.createdAt || 0) - new Date(a.timestamp || a.date || a.createdAt || 0)
+                );
+
+                khContainer.innerHTML = '';
+                if(merged.length === 0) {
+                    khContainer.innerHTML = `<div class="empty-state"><i class="fas fa-history"></i><p>No Key History Found.</p></div>`;
+                    return;
+                }
+
+                merged.forEach((item, idx) => {
+                    khContainer.innerHTML += buildKeyCardHtml(item, `kh-${idx}`);
+                });
+            };
+
+            onValue(ref(db, `purchases/${currentUser.uid}`), (snap) => {
+                latestPurchases = [];
+                if(snap.exists()) {
+                    snap.forEach(child => latestPurchases.push({ id: child.key, ...child.val() }));
+                }
+                renderCombinedKeyHistory();
+            });
+
+            onValue(ref(db, `users/${currentUser.uid}/key_history`), (snap) => {
+                latestUserKeys = [];
+                if(snap.exists()) {
+                    snap.forEach(child => latestUserKeys.push({ id: child.key, ...child.val() }));
+                }
+                renderCombinedKeyHistory();
             });
         }
 </script>
